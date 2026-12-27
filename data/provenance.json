@@ -1,0 +1,19 @@
+{
+  "source": "OpenStreetMap",
+  "attribution": "© OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "retrieved_at": "2026-12-12T04:53:11+00:00",
+  "timestamp_osm_base": "2026-12-12T04:52:05Z",
+  "bbox_south_west_north_east": [
+    43.4655,
+    -80.5543,
+    43.4791,
+    -80.5355
+  ],
+  "endpoint": "https://overpass-api.de/api/interpreter",
+  "overpass_ql": "[out:json][timeout:30][bbox:43.4655,-80.5543,43.4791,-80.5355];(way[highway];way[building];relation[building];);(._;>>;);out body;",
+  "response_sha256": "8ccd0b4775fdad16e87598e424e1611ff150938319d1cda4d69e5ec489f9ffd0",
+  "cached_uncompressed_sha256": "84a32672ca3bf50c34fda60a7befeffc1fc4120a1957c1bee486aa661d947d22",
+  "cache_notes": "Original Overpass geometry and IDs, filtered tags. See docs/data.md."
+}

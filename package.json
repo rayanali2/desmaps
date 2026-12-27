@@ -1,0 +1,16 @@
+{
+  "name": "desmaps",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "probe": "node tests/probe.mjs",
+    "build": "python3 -m scripts.build",
+    "test": "python3 -m unittest discover -v && python3 -m scripts.network_check && node tests/probe.mjs && node tests/native.mjs",
+    "start": "node demo/open.mjs",
+    "record": "node scripts/record.mjs",
+    "repeat": "node tests/repeat.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}
