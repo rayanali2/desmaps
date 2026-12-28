@@ -1,0 +1,20 @@
+{
+ "box": [
+  -50.0,
+  -390.0,
+  1200.0,
+  750.0
+ ],
+ "nodes": 4733,
+ "directed_edges": 14620,
+ "paths": 7310,
+ "pins": 18,
+ "seg_chunks": 1,
+ "preset": [
+  "CN TOWER",
+  "MARKET"
+ ],
+ "preset_block": 6353,
+ "state_bytes": 1716158,
+ "expressions": 871
+}

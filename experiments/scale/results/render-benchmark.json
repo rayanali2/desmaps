@@ -1,0 +1,250 @@
+{
+ "limits": {
+  "measured": "2026-12-28T07:12:36.555Z",
+  "browser": "159.0.8154.113",
+  "rows": [
+   {
+    "latex": "L=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "load_ms": 147,
+    "errors": [],
+    "heap_mb": 28
+   },
+   {
+    "latex": "L=[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "load_ms": 104,
+    "errors": [
+     "Lists may not have more than 10,000 elements."
+    ],
+    "heap_mb": 31
+   },
+   {
+    "latex": "L=[1...10000]",
+    "load_ms": 38,
+    "errors": [],
+    "heap_mb": 31
+   },
+   {
+    "latex": "L=[1...10001]",
+    "load_ms": 19,
+    "errors": [
+     "Lists may not have more than 10,000 elements."
+    ],
+    "heap_mb": 40
+   },
+   {
+    "latex": "L=[i+j\\operatorname{for}i=[1...101],j=[1...100]]",
+    "load_ms": 13,
+    "errors": [
+     "Lists may not have more than 10,000 elements."
+    ],
+    "heap_mb": 40
+   },
+   {
+    "latex": "L=\\operatorname{join}([1...10000],[1])",
+    "load_ms": 15,
+    "errors": [
+     "Lists may not have more than 10,000 elements."
+    ],
+    "heap_mb": 40
+   },
+   {
+    "note_links": [
+     "https://www.desmos.com/calculator/4jzkzljn1f _blank",
+     "https://www.openstreetmap.org/copyright _blank"
+    ]
+   }
+  ]
+ },
+ "draw": {
+  "measured": "2026-12-28T07:15:29.294Z",
+  "browser": "159.0.8154.113",
+  "rows": [
+   {
+    "kind": "parametric segments, shipped style",
+    "segments": 1000,
+    "load_ms": 248,
+    "errors": [],
+    "heap_mb": 32,
+    "steps": 78,
+    "ms_per_pan_step": 38.5,
+    "longest_frame_ms": 25
+   },
+   {
+    "kind": "parametric segments, shipped style",
+    "segments": 4000,
+    "load_ms": 738,
+    "errors": [],
+    "heap_mb": 179,
+    "steps": 21,
+    "ms_per_pan_step": 142.9,
+    "longest_frame_ms": 55
+   },
+   {
+    "kind": "parametric segments, shipped style",
+    "segments": 10000,
+    "load_ms": 1974,
+    "errors": [],
+    "heap_mb": 299,
+    "steps": 9,
+    "ms_per_pan_step": 334.3,
+    "longest_frame_ms": 76
+   },
+   {
+    "kind": "connected point list",
+    "segments": 1001,
+    "load_ms": 275,
+    "errors": [],
+    "heap_mb": 501,
+    "steps": 180,
+    "ms_per_pan_step": 16.7,
+    "longest_frame_ms": 20
+   },
+   {
+    "kind": "connected point list",
+    "segments": 4000,
+    "load_ms": 817,
+    "errors": [],
+    "heap_mb": 644,
+    "steps": 129,
+    "ms_per_pan_step": 23.3,
+    "longest_frame_ms": 122
+   },
+   {
+    "kind": "connected point list",
+    "segments": 10000,
+    "load_ms": 1996,
+    "errors": [],
+    "heap_mb": 585,
+    "steps": 66,
+    "ms_per_pan_step": 45.9,
+    "longest_frame_ms": 39
+   },
+   {
+    "kind": "connected point list",
+    "segments": 18744,
+    "load_ms": 3672,
+    "errors": [],
+    "heap_mb": 436,
+    "steps": 29,
+    "ms_per_pan_step": 104.2,
+    "longest_frame_ms": 305
+   }
+  ]
+ },
+ "cull": {
+  "measured": "2026-12-28T07:16:04.299Z",
+  "browser": "159.0.8154.113",
+  "rows": [
+   {
+    "kind": "point list, no cut",
+    "zoom": 1,
+    "segments": 18744,
+    "load_ms": 2956,
+    "errors": [],
+    "heap_mb": 112,
+    "steps": 28,
+    "ms_per_pan_step": 108.2,
+    "longest_frame_ms": 109
+   },
+   {
+    "kind": "point list cut to the window first",
+    "zoom": 1,
+    "segments": 18744,
+    "load_ms": 3282,
+    "errors": [],
+    "heap_mb": 118,
+    "steps": 27,
+    "ms_per_pan_step": 112.5,
+    "longest_frame_ms": 123
+   },
+   {
+    "kind": "point list, no cut",
+    "zoom": 4,
+    "segments": 18744,
+    "load_ms": 3292,
+    "errors": [],
+    "heap_mb": 151,
+    "steps": 33,
+    "ms_per_pan_step": 92.4,
+    "longest_frame_ms": 168
+   },
+   {
+    "kind": "point list cut to the window first",
+    "zoom": 4,
+    "segments": 18744,
+    "load_ms": 3368,
+    "errors": [],
+    "heap_mb": 128,
+    "steps": 28,
+    "ms_per_pan_step": 108.5,
+    "longest_frame_ms": 123
+   }
+  ]
+ },
+ "bulk": {
+  "measured": "2026-12-28T07:14:16.662Z",
+  "browser": "159.0.8154.113",
+  "rows": [
+   {
+    "kind": "data only",
+    "numbers": 200000,
+    "state_mb": 1.2,
+    "load_ms": 5268,
+    "errors": [],
+    "heap_mb": 119
+   },
+   {
+    "kind": "data only",
+    "numbers": 1000000,
+    "state_mb": 5.9,
+    "load_ms": 8056,
+    "errors": [],
+    "heap_mb": 222
+   },
+   {
+    "kind": "data only",
+    "numbers": 3000000,
+    "state_mb": 17.7,
+    "load_ms": 12503,
+    "errors": [],
+    "heap_mb": 323
+   }
+  ]
+ },
+ "labels": {
+  "measured": "2026-12-28T07:18:55.134Z",
+  "browser": "159.0.8154.113",
+  "rows": [
+   {
+    "kind": "text labels",
+    "labels": 50,
+    "load_ms": 83,
+    "errors": [],
+    "heap_mb": 32,
+    "steps": 180,
+    "ms_per_pan_step": 16.7,
+    "longest_frame_ms": 18
+   },
+   {
+    "kind": "text labels",
+    "labels": 200,
+    "load_ms": 39,
+    "errors": [],
+    "heap_mb": 65,
+    "steps": 179,
+    "ms_per_pan_step": 16.8,
+    "longest_frame_ms": 26
+   },
+   {
+    "kind": "text labels",
+    "labels": 800,
+    "load_ms": 133,
+    "errors": [],
+    "heap_mb": 93,
+    "steps": 58,
+    "ms_per_pan_step": 51.8,
+    "longest_frame_ms": 57
+   }
+  ]
+ }
+}

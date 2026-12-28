@@ -1,0 +1,201 @@
+{
+  "source": "\u00a9 OpenStreetMap contributors, ODbL 1.0. BBBike Toronto extract",
+  "extract_sha256": "a40fc4370260532c7f83f6db4c9fbcd8b753c3fc7e42d394e58c49d38075dd7b",
+  "city_area_km2": 641.2,
+  "note": "Counts only. Barrier nodes and one-way foot tags are ignored.",
+  "policies": {
+    "foot_paths_only": {
+      "raw_nodes": 510447,
+      "raw_segments": 541896,
+      "components": 2810,
+      "largest_component_share": 0.9421,
+      "junctions": 89911,
+      "undirected_links": 123380,
+      "max_degree": 7,
+      "junction_degree": {
+        "1": 18526,
+        "3": 57219,
+        "4": 13949,
+        "5": 205,
+        "6": 10,
+        "7": 2
+      },
+      "geometry_points": 635526,
+      "drawn_segments_by_tolerance_m": {
+        "2": 209627,
+        "10": 144281
+      },
+      "tiles": [
+        {
+          "tile_m": 1000,
+          "junctions": {
+            "tiles": 668,
+            "median": 106,
+            "p90": 277,
+            "max": 1220
+          },
+          "links": {
+            "tiles": 668,
+            "median": 158,
+            "p90": 417,
+            "max": 1871
+          },
+          "boundary_junctions": {
+            "tiles": 668,
+            "median": 23,
+            "p90": 49,
+            "max": 81
+          },
+          "cut_links": 9948,
+          "overlay_nodes": 16504,
+          "overlay_directed_shortcuts": 574234
+        },
+        {
+          "tile_m": 2000,
+          "junctions": {
+            "tiles": 189,
+            "median": 387,
+            "p90": 1010,
+            "max": 2623
+          },
+          "links": {
+            "tiles": 189,
+            "median": 538,
+            "p90": 1542,
+            "max": 3722
+          },
+          "boundary_junctions": {
+            "tiles": 189,
+            "median": 40,
+            "p90": 92,
+            "max": 129
+          },
+          "cut_links": 5150,
+          "overlay_nodes": 8671,
+          "overlay_directed_shortcuts": 566198
+        },
+        {
+          "tile_m": 4000,
+          "junctions": {
+            "tiles": 57,
+            "median": 1427,
+            "p90": 3236,
+            "max": 6102
+          },
+          "links": {
+            "tiles": 57,
+            "median": 1935,
+            "p90": 4856,
+            "max": 8864
+          },
+          "boundary_junctions": {
+            "tiles": 57,
+            "median": 75,
+            "p90": 152,
+            "max": 232
+          },
+          "cut_links": 2641,
+          "overlay_nodes": 4474,
+          "overlay_directed_shortcuts": 528818
+        }
+      ]
+    },
+    "foot_paths_and_streets": {
+      "raw_nodes": 805304,
+      "raw_segments": 930651,
+      "components": 1900,
+      "largest_component_share": 0.9802,
+      "junctions": 238815,
+      "undirected_links": 364511,
+      "max_degree": 8,
+      "junction_degree": {
+        "1": 31787,
+        "3": 129597,
+        "4": 76880,
+        "5": 514,
+        "6": 28,
+        "7": 6,
+        "8": 3
+      },
+      "geometry_points": 1271030,
+      "drawn_segments_by_tolerance_m": {
+        "2": 514974,
+        "10": 407150
+      },
+      "tiles": [
+        {
+          "tile_m": 1000,
+          "junctions": {
+            "tiles": 701,
+            "median": 311,
+            "p90": 631,
+            "max": 1756
+          },
+          "links": {
+            "tiles": 701,
+            "median": 495,
+            "p90": 1039,
+            "max": 2822
+          },
+          "boundary_junctions": {
+            "tiles": 701,
+            "median": 47,
+            "p90": 82,
+            "max": 136
+          },
+          "cut_links": 20497,
+          "overlay_nodes": 34200,
+          "overlay_directed_shortcuts": 2131466
+        },
+        {
+          "tile_m": 2000,
+          "junctions": {
+            "tiles": 198,
+            "median": 1146,
+            "p90": 2308,
+            "max": 4548
+          },
+          "links": {
+            "tiles": 198,
+            "median": 1750,
+            "p90": 3789,
+            "max": 7060
+          },
+          "boundary_junctions": {
+            "tiles": 198,
+            "median": 91,
+            "p90": 152,
+            "max": 207
+          },
+          "cut_links": 10486,
+          "overlay_nodes": 17685,
+          "overlay_directed_shortcuts": 2090488
+        },
+        {
+          "tile_m": 4000,
+          "junctions": {
+            "tiles": 60,
+            "median": 4122,
+            "p90": 7389,
+            "max": 12238
+          },
+          "links": {
+            "tiles": 60,
+            "median": 6352,
+            "p90": 11681,
+            "max": 19505
+          },
+          "boundary_junctions": {
+            "tiles": 60,
+            "median": 165,
+            "p90": 266,
+            "max": 391
+          },
+          "cut_links": 5421,
+          "overlay_nodes": 9139,
+          "overlay_directed_shortcuts": 1978262
+        }
+      ]
+    }
+  }
+}

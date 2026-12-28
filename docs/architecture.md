@@ -1,6 +1,6 @@
 # How DesMaps computes a route
 
-Click two pins and press Run. Each tick changes a small part of the search. Teal dots show which vertices already have final distances. Once the destination has the lowest eligible score, the graph traces the winning edges back to the starting pin and draws them in blue.
+Click two pins and press Run. Each tick changes a small part of the search. Pale blue dots show which vertices already have final distances. Once the destination has the lowest eligible score, the graph traces the winning edges back to the starting pin and draws them in blue.
 
 ## From a street to a list
 
@@ -33,5 +33,11 @@ For example, the first fixture expansion changes D to [0,2,5,10¹²,10¹²] and 
 On reaching the goal, the graph switches to tracing. Starting at j equal to the goal, w = P[j] identifies the incoming edge. Its source U[w] gives the next vertex toward the origin. Each tick prepends w to Q and marks its physical path in H. Q ends in a zero sentinel so that a zero-edge answer works without a typed empty list. A missing parent, excessive chain length or total transition limit stops a malformed trace. Positive edge costs require strictly decreasing distances on a valid trace.
 
 The [map generator](../runtime/map.py) emits one pair of endpoints per original line segment. A list-valued parametric expression interpolates each pair independently. The segment-to-physical-path list indexes H, so a reverse traversal highlights the same bends and unrelated lines never join. The final distance comes from D[g]. The graph rounds the display to whole metres and computes minutes by dividing unrounded metres by 78, the distance walked in one minute at 1.3 m/s. The independent tests sum the ordered edges again and verify every highlighted physical path and the selected segment count.
+
+## How a closure is chosen
+
+Block closes a path on the route you can see. The native formula q returns the preset path 51 when the route uses it. Otherwise it takes the middle path among those whose ends stay connected when they close. The compiler writes that property as the list N, one flag per physical path. It describes the network, not any trip. If no path on the route qualifies, q falls back to the middle path and the next run can report No route.
+
+The action M sets b to q and clears the search. In the same step it copies the open route and its distance into o_h and o_l, tagged with the current A and B. The map draws that copy as a thin line and the footer shows the difference in whole metres. Changing either endpoint hides the comparison. M only reopens a path when no route is ready to block.
 
 Open the Actions, Search and Trace folders or read the [exact formula manifest](../dist/expressions.txt) to inspect the transitions. The implementation has no runtime dependency on the reference solver.

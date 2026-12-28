@@ -1,0 +1,10 @@
+{
+  "source": "OpenStreetMap",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "copyright": "https://www.openstreetmap.org/copyright",
+  "license": "https://opendatacommons.org/licenses/odbl/1-0/",
+  "extract": "BBBike Toronto OSM extract",
+  "extract_sha256": "a40fc4370260532c7f83f6db4c9fbcd8b753c3fc7e42d394e58c49d38075dd7b",
+  "extract_file": "Toronto.osm.pbf",
+  "note": "Processed locally by toronto/extract.py. Foot gates and foot one-way rules are ignored, matching the measured study."
+}

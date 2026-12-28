@@ -1,5 +1,6 @@
 // Tests only. Supply inputs and click native objects. Read results from Desmos.
 import { openCalculator, install, clickMath } from '../demo/browser.mjs'
+import { control } from './controls.mjs'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
@@ -23,7 +24,7 @@ const read = () =>
     const output = { errors: [] }
     for (const [id, e] of Object.entries(Calc.expressionAnalysis)) {
       if (e.isError) output.errors.push([id, e.errorMessage])
-      if ('s g b m p k r a distance minutes expanded Q D C H P active u'.split(' ').includes(id))
+      if ('s g b m p k r a distance minutes expanded Q D C H P active u target compare extra o_l o_h'.split(' ').includes(id))
         output[id] = e.evaluation?.value
     }
     return output
@@ -60,16 +61,17 @@ async function load(name) {
   console.log(name, ids.length, 'native expressions accepted')
 }
 const clicks = {
-  go: [360, 788],
-  reset: [566, 788],
-  step: [469, 788],
-  mode: [688, 788],
-  block: [851, 788],
-  swap: [867, 85],
-  pick: [678, 85],
+  go: 'goBtnlbl0',
+  reset: 'resetBtnlbl0',
+  step: 'stepBtnlbl0',
+  dijkstra: 'dijkstraBtnlbl0',
+  block: 'blockBtnlbl0',
+  swap: 'swap',
+  start: 'captions',
+  end: 'captiong',
 }
 async function press(name) {
-  await clickMath(page, ...clicks[name])
+  await clickMath(page, ...control(graph, clicks[name]))
 }
 async function pin(id) {
   const coord = await page.evaluate(
@@ -210,7 +212,11 @@ try {
   await wait({ g: 24, a: 0 })
   await press('swap')
   await wait({ s: 24, g: 99 })
-  await press('pick')
+  await press('end')
+  await wait({ a: 1 })
+  await press('start')
+  await wait({ a: 0 })
+  await press('end')
   await wait({ a: 1 })
   await press('reset')
   await wait({ a: 0 })
@@ -218,7 +224,7 @@ try {
   await wait({ s: 43, a: 1 })
   await pin(93)
   await wait({ g: 93, a: 0 })
-  report.checks.push('clicked MC and DC, swapped, toggled selection, selected SLC and LIB')
+  report.checks.push('clicked MC and DC, swapped, used the Start and End tabs, selected SLC and LIB')
   await press('go')
   await wait({ r: 1, p: 1 })
   await page.waitForFunction(() => Calc.expressionAnalysis.k?.evaluation?.value > 10)
@@ -234,10 +240,44 @@ try {
   report.checks.push('pause, one manual tick, mid-run reset')
   await run(43, 93, 0, 1, { ui: true, progress: true, shot: 'route', terminal: true })
   await press('block')
+  await wait({ b: 51, p: 0, compare: 1 })
+  await shot('blocked')
   await run(43, 93, 51, 1, { ui: true, shot: 'detour' })
+  assert.equal((await read()).extra, 50)
   await press('block')
-  await press('mode')
+  await press('dijkstra')
   await run(43, 93, 0, 0, { ui: true })
+  // A trip that never uses path 51. Block must close a path on its own route.
+  await press('reset')
+  await pin(99)
+  await wait({ s: 99, a: 1 })
+  await pin(5)
+  await wait({ g: 5, a: 0 })
+  await press('block')
+  await page.waitForTimeout(160)
+  assert.equal((await read()).b, 0)
+  await run(99, 5, 0, 0, { ui: true })
+  const open = await read()
+  assert.equal(open.H[open.target - 1], 1)
+  assert.equal(open.H[50], 0)
+  await clickMath(
+    page,
+    ...(await page.evaluate(
+      (id) => ['midX', 'midY'].map((k) => Calc.expressionAnalysis[k].evaluation.value[id - 1]),
+      open.target,
+    )),
+  )
+  await wait({ b: open.target, p: 0, compare: 1 })
+  const closed = await read()
+  assert.deepEqual(closed.o_h, open.H)
+  assert.equal(closed.o_l, open.distance)
+  await run(99, 5, open.target, 0, { ui: true })
+  assert.ok((await read()).distance >= open.distance)
+  await press('swap')
+  await wait({ s: 5, g: 99, compare: 0 })
+  await press('block')
+  await wait({ b: 0 })
+  report.checks.push('Block before a route is a no-op, map marker closed path ' + open.target)
   // Bound session history from hundreds of native list updates per route.
   let count = 0
   for (const pair of [

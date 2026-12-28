@@ -1,11 +1,13 @@
 # Demonstrate DesMaps
 
+[Live graph](https://www.desmos.com/calculator/4jzkzljn1f)
+
 [Watch the live calculator recording](desmaps.mp4). It begins with the endpoints reversed so that selecting both pins is visible.
 
-1. **0–5 seconds** · Show the expression sidebar and click SLC, then LIB. The two markers change to green and red.
-2. **5–10 seconds** · Click Run. Follow the gold marker, teal explored vertices and blue trace. The SLC to LIB walk reads 479 m and 6.1 min.
-3. **10–17 seconds** · Click Block path. Point to the red segment near QNC. Run again. The 529 m walk uses a short detour and now takes an estimated 6.8 min.
-4. **17–26 seconds** · Click A* to switch to Dijkstra. Run the same blocked query. More vertices turn teal and the distance stays 529 m. Expand Actions to inspect the native transitions.
+1. **0–5 seconds** · Show the expression sidebar and click SLC, then LIB. The A and B badges move and the trip bar highlights the next choice.
+2. **5–10 seconds** · Click Run. Follow the gold marker, pale blue explored vertices and blue trace. The SLC to LIB walk reads 479 m and 6.1 min.
+3. **10–17 seconds** · Click Block path. Point to the red Closed marker near QNC and the thin line of the old route. Click Reroute. The 529 m walk uses a short detour and now takes an estimated 6.8 min.
+4. **17–31 seconds** · Click Dijkstra. Run the same blocked query. More vertices are explored and the distance stays 529 m. Expand Actions to inspect the native transitions.
 
 ## Small, inspectable examples
 

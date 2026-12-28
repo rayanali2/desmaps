@@ -18,7 +18,11 @@ The [Actions guide](https://help.desmos.com/hc/en-us/articles/4407725009165-Acti
 | `(0,0)` with `clickableInfo.enabled=true` and `latex` set to `p\to 1` | A real mouse click sets p from 0 to 1 |
 | `A=\left\{p<3:p\to p+1\right\}` | Ticker handler A with minimum step 40 ms reaches 3. It remains 3 after 300 ms |
 
-The application uses the same conditional mechanism. A terminal transition sets run flag r to zero. The ticker remains armed so Run works again. Its condition prevents further transitions. Manual clicks work while paused. The app also uses clickable filled polygons, a parametric list for paths and centered point labels via `hidden:true, showLabel:true`. The integration suite clicks map coordinates and checks the resulting calculator values.
+The application uses the same conditional mechanism. A terminal transition sets run flag r to zero. The ticker remains armed so Run works again. Its condition prevents further transitions. Manual clicks work while paused. The app also uses clickable filled polygons, a parametric list for paths and centered point labels via `hidden:true, showLabel:true`. `\operatorname{width}` and `\operatorname{height}` return the paper size in pixels and drive label, point and stroke sizes. They worked in Chrome 159 on 28 December 2026 and are not in the linked function list. The layout check compares them with the reported paper size. The integration suite clicks map coordinates and checks the resulting calculator values.
+
+## Viewport lock
+
+`graph.userLockedViewport: true` is the serialized form of Graph Settings → More Options → Lock Viewport. It survived `setState`, `getState` and a save to the public graph. While set, wheel, Control + wheel and drag input left the bounds unchanged, the zoom and home buttons disappeared, and clicks, the ticker and window resizing still worked. The key was observed in Chrome 159 on 28 December 2026 and is not a documented format. The layout check covers it.
 
 ## Compatibility boundary
 
