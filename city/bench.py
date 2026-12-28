@@ -12,7 +12,7 @@ for key in ("s", "g"):
 ex("b", "b=0")
 m, spans = kernel.tables(ex, city)
 kernel.state(ex, 1, 1, m)
-kernel.search(ex, m, spans)
+kernel.search(ex, m, spans, city["slots"])
 st = g.state()
 st["expressions"]["ticker"] = dict(handlerLatex=cases("r=1:" + cases(r"h>5:r\to 0", "A")), minStepLatex="0", playing=True)
 json.dump(st, open(sys.argv[1], "w"), separators=(",", ":"))

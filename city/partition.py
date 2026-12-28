@@ -23,6 +23,8 @@ import pymetis
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import dijkstra
 
+from .pack import shapes
+
 DATA = Path(__file__).resolve().parent / "data"
 
 
@@ -79,7 +81,7 @@ def split(count, data, seed=1):
 def overlay(data, part):
     links = data["links"]
     n = len(data["nodes"])
-    weight = [max(1, round(10 * sum(map(math.dist, l[2], l[2][1:])))) for l in links]
+    _, weight = shapes(data)
     members = defaultdict(list)
     for v, c in enumerate(part):
         members[c].append(v)
@@ -89,7 +91,7 @@ def overlay(data, part):
     for i, l in enumerate(links):
         if part[l[0]] == part[l[1]]:
             inside[part[l[0]]].append(i)
-    at = [0] * n
+    at, edge = [0] * n, set(border)
     short = []
     for c, vs in members.items():
         for k, v in enumerate(vs):
@@ -98,7 +100,7 @@ def overlay(data, part):
         m = coo_matrix(([weight[i] for i in rows],
                         ([at[links[i][0]] for i in rows], [at[links[i][1]] for i in rows])),
                        shape=(len(vs), len(vs))).tocsr()
-        b = [v for v in vs if v in set_border] if (set_border := set(border)) else []
+        b = [v for v in vs if v in edge]
         full = dijkstra(m, directed=False, indices=[at[v] for v in b])
         d = full[:, [at[v] for v in b]]
         for i in range(len(b)):
@@ -132,7 +134,7 @@ def main():
               "cut deg max", max(cuts.values()))
     closed = bridges(len(data["nodes"]), data["links"])
     with gzip.open(DATA / "cells.json.gz", "wt") as f:
-        json.dump(dict(part=[int(p) for p in part], weight=weight, border=border, cut=cut,
+        json.dump(dict(part=[int(p) for p in part], border=border, cut=cut,
                        short=short, bridges=sorted(closed)), f, separators=(",", ":"))
     print("bridges", len(closed), (DATA / "cells.json.gz").stat().st_size)
 

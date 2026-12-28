@@ -27,7 +27,7 @@ def pick(name, index, count, body):
 
 def tables(ex, city):
     """Packed lists plus the tables that say where each cell starts."""
-    for name, key, tag in (("N", "nodes", "n"), ("H", "halves", "h"), ("G", "streams", "g")):
+    for name, key, tag in (("N", "nodes", "n"), ("L", "links", "h"), ("G", "streams", "g")):
         lists, where = chunk(city[key])
         for i, l in enumerate(lists, 1):
             ex(f"{name}{i}", f"{name}_{{{i}}}=" + vec(l))
@@ -40,6 +40,8 @@ def tables(ex, city):
                    lambda l: f"{l}[A_{{{tag}}}[c]...B_{{{tag}}}[c]]"),
         )
     ex("Fc", "F_{c}=" + vec(city["first"]))
+    ex("X0", "X_{0}=" + vec(p[0] for p in city["corners"]))
+    ex("Y0", "Y_{0}=" + vec(p[1] for p in city["corners"]))
     ex("nc", "n_{c}=B_{n}-A_{n}+1")
 
     m = len(city["border"])
@@ -54,7 +56,7 @@ def tables(ex, city):
     for k in (1, 2):
         rows = [(r + [none, none])[k - 1] for r in city["cross"]]
         ex(f"X{k}", f"X_{{{k}}}=" + vec(r[0] for r in rows))
-        ex(f"L{k}", f"L_{{{k}}}=" + vec(r[1] for r in rows))
+        ex(f"Z{k}", f"Z_{{{k}}}=" + vec(r[1] for r in rows))
         # first point * 1000 + segments * 2 + stored in walking order
         ex(f"Cx{k}", f"C_{{{k}}}=" + vec(r[2] * 1000 + r[3] * 2 + r[4] for r in rows))
     ex("Cg", "C_{g}=" + vec(city["cross_stream"]))
@@ -81,7 +83,7 @@ def state(ex, start, goal, m):
         ex(key, key.replace("_", "_{") + ("}" if "_" in key else "") + "=" + str(val))
 
 
-def search(ex, m, spans):
+def search(ex, m, spans, slots):
     ex("f", f"f={FAR}")
     for v in "sg":
         ex("c" + v, rf"c_{{{v}}}=\operatorname{{total}}(\left\{{F_{{c}}<{v}:1,0\right\}})")
@@ -91,50 +93,76 @@ def search(ex, m, spans):
 
     # The open cell.
     ex("Nc", "N_{c}=N_{f}(c_{u})")
-    ex("Hc", "H_{c}=H_{f}(c_{u})")
+    ex("Lc", "L_{c}=L_{f}(c_{u})")
     ex("Gc", "G_{c}=G_{f}(c_{u})")
-    ex("ac", r"a_{c}=\operatorname{floor}(N_{c}/10^{10})")
-    ex("ec", r"e_{c}=\operatorname{join}(a_{c}[2...],\operatorname{length}(H_{c})+1)-1")
-    ex("Tc", r"T_{c}=\operatorname{mod}(H_{c},10^{3})")
-    ex("Pc", r"P_{c}=\operatorname{mod}(\operatorname{floor}(H_{c}/10^{8}),10^{4})")
-    ex("Sc", r"S_{c}=\operatorname{mod}(\operatorname{floor}(H_{c}/10^{12}),100)")
-    ex("Ec", r"E_{c}=\operatorname{floor}(H_{c}/10^{14})")
-    ex("w0", r"w_{0}=\operatorname{mod}(\operatorname{floor}(H_{c}/10^{3}),10^{5})")
-    ex("wc", "w_{c}=" + cases("c_{b}=c_{u}:" + cases("P_{c}=p_{b}:f", "w_{0}"), "w_{0}"))
+    ex("mc", r"m_{c}=\operatorname{length}(L_{c})")
+    ex("ta", r"t_{a}=\operatorname{mod}(L_{c},10^{3})")
+    ex("tb", r"t_{b}=\operatorname{mod}(\operatorname{floor}(L_{c}/10^{3}),10^{3})")
+    ex("Pc", r"P_{c}=\operatorname{mod}(\operatorname{floor}(L_{c}/10^{6}),10^{4})")
+    ex("Sc", r"S_{c}=\operatorname{mod}(\operatorname{floor}(L_{c}/10^{10}),100)")
+    ex("Ec", r"E_{c}=\operatorname{floor}(L_{c}/10^{12})")
+    # Shape points in city metres, and each segment's length in decimetres.
+    ex("xk", r"x_{k}=\operatorname{floor}(G_{c}/10^{4})+X_{0}[c_{u}]")
+    ex("yk", r"y_{k}=\operatorname{mod}(G_{c},10^{4})+Y_{0}[c_{u}]")
+    ex("zk", r"z_{k}=\operatorname{length}(G_{c})")
+    ex("dk", r"d_{k}=\operatorname{floor}(10\sqrt{(x_{k}[2...z_{k}]-x_{k}[1...z_{k}-1])^{2}"
+                r"+(y_{k}[2...z_{k}]-y_{k}[1...z_{k}-1])^{2}}+0.5)")
+    ex("w0", r"w_{0}=\left[\max(1,\operatorname{total}(d_{k}[P_{c}[i]...P_{c}[i]+S_{c}[i]-1]))"
+                r"\operatorname{for}i=[1...m_{c}]\right]")
+    ex("w1", "w_{1}=" + cases("c_{b}=c_{u}:" + cases("P_{c}=p_{b}:f", "w_{0}"), "w_{0}"))
+    # Both directions of every link, sorted by the junction they leave.
+    ex("ta2", r"t_{s}=\operatorname{join}(t_{a},t_{b})")
+    ex("ho", r"h_{o}=\operatorname{sort}([1...2m_{c}],t_{s})")
+    ex("hs", r"h_{s}=t_{s}[h_{o}]")
+    ex("Tc", r"T_{c}=\operatorname{join}(t_{b},t_{a})[h_{o}]")
+    ex("hl", r"h_{l}=\operatorname{mod}(h_{o}-1,m_{c})+1")
+    ex("wc", "w_{c}=w_{1}[h_{l}]")
+    ex("ac", r"a_{c}=[1...2m_{c}][h_{s}>\operatorname{join}(0,h_{s}[1...2m_{c}-1])]")
+    ex("ec", r"e_{c}=\operatorname{join}(a_{c}[2...\operatorname{length}(a_{c})],2m_{c}+1)-1")
     ex("Ic", r"I_{c}=[1...\operatorname{length}(N_{c})]")
     # One hop for every junction of the open cell at once.
-    ex("Fa", r"F_{a}(d,v)=\left[\min(d[i],\min(v[a_{c}[i]...e_{c}[i]]))\operatorname{for}i=I_{c}\right]")
-    ex("Fd", "F_{d}(d)=F_{a}(d,d[T_{c}]+w_{c})")
-    ex("M1", "M_{1}=F_{d}(D)")
-    for i in range(2, ROUNDS + 1):
-        ex(f"M{i}", f"M_{{{i}}}=F_{{d}}(M_{{{i - 1}}})")
+    # Slot k holds each junction's k-th link, or a far-away blank. Indexing
+    # slots is much faster in the calculator than slicing a list per junction.
+    ex("Tx", r"T_{x}=\operatorname{join}(T_{c},1)")
+    ex("Wx", r"W_{x}=\operatorname{join}(w_{c},f)")
+    for k in range(1, slots + 1):
+        ex(f"sk{k}", f"s_{{k{k}}}=" + cases(f"a_{{c}}+{k - 1}>e_{{c}}:2m_{{c}}+1", f"a_{{c}}+{k - 1}"))
+        ex(f"Tk{k}", f"T_{{k{k}}}=T_{{x}}[s_{{k{k}}}]")
+        ex(f"Wk{k}", f"W_{{k{k}}}=W_{{x}}[s_{{k{k}}}]")
+    near = ",".join(f"d[T_{{k{k}}}[i]]+W_{{k{k}}}[i]" for k in range(1, slots + 1))
+    ex("Fd", rf"F_{{d}}(d)=\left[\min(d[i],{near})\operatorname{{for}}i=I_{{c}}\right]")
+    # Each part rests while the others work: u_{m} marks a cell being settled.
+    ex("um", "u_{m}=" + cases("h=1:1", "h=3:1", "h=2:" + cases("b>0:1", "0"), "0"))
+    for i in range(1, ROUNDS + 1):
+        old = f"M_{{{i - 1}}}" if i > 1 else "D"
+        ex(f"M{i}", f"M_{{{i}}}=" + cases(f"u_{{m}}=1:F_{{d}}({old})", "D"))
     M = f"M_{{{ROUNDS}}}"
     ex("ct", rf"c_{{t}}=\operatorname{{total}}(\left\{{{M}<D:1,0\right\}})")
 
     # A cell opens knowing the distance to its borders, and zero at the start.
-    ex("Ob", "O_{b}(c)=O[A_{b}[c]...B_{b}[c]]")
-    ex("Lb", "L_{b}(c)=B_{l}[A_{b}[c]...B_{b}[c]]")
+    # Border junctions come first in every cell, so this is one join.
     ex(
-        "U",
-        r"U(c,o,l)=\left[\min(\operatorname{join}(f,"
-        + cases("c=c_{s}:" + cases("i=l_{s}:0", "f"), "f")
-        + r",o[l=i]))\operatorname{for}i=[1...n_{c}[c]]\right]",
+        "Ub",
+        r"U_{b}(c)=\operatorname{join}(O[A_{b}[c]...B_{b}[c]],f+[A_{b}[c]...A_{b}[c]+n_{c}[c]-B_{b}[c]+A_{b}[c]-2]\cdot 0)",
     )
-    ex("Uo", "U_{o}(c)=U(c,O_{b}(c),L_{b}(c))")
+    ex(
+        "Uo",
+        "U_{o}(c)=" + cases("c=c_{s}:" + cases("[1...n_{c}[c]]=l_{s}:0", "U_{b}(c)"), "U_{b}(c)"),
+    )
 
     # Border network: shortcuts inside cells and links between them.
     parts = []
     for i, (lo, hi) in enumerate(spans, 1):
         ex(
             f"Va{i}",
-            rf"V_{{a{i}}}(o,v)=\left[\min(o[i],o[X_{{1}}[i]]+L_{{1}}[i],o[X_{{2}}[i]]+L_{{2}}[i],"
+            rf"V_{{a{i}}}(o,v)=\left[\min(o[i],o[X_{{1}}[i]]+Z_{{1}}[i],o[X_{{2}}[i]]+Z_{{2}}[i],"
             + cases("B_{c}[i]=c_{b}:f", r"\min(v[a_{j}[i]...e_{j}[i]])")
             + rf")\operatorname{{for}}i=[{lo}...{hi}]\right]",
         )
         parts.append(f"V_{{a{i}}}(o,o[T_{{j{i}}}]+w_{{j{i}}})")
     ex("V", r"V(o)=\operatorname{join}(" + ",".join(parts) + ")")
     # With a closed path, its cell is searched link by link alongside.
-    ex("Db", "D_{b}=" + cases("B_{c}=c_{u}:D[B_{l}]", "f"))
+    ex("Db", "D_{b}=" + cases("h=2:" + cases("B_{c}=c_{u}:D[B_{l}]", "f"), "O"))
     ex("O0", "O_{0}=" + cases("h=2:" + cases("b>0:" + cases("D_{b}<O:D_{b}", "O"), "O"), "O"))
     for i in range(1, ROUNDS + 1):
         ex(f"O{i}", f"O_{{{i}}}=" + cases(f"h=2:V(O_{{{i - 1}}})", "O"))
@@ -145,7 +173,7 @@ def search(ex, m, spans):
     ex("cd", r"c_{d}=" + cases(r"b>0:\operatorname{total}(\left\{D_{n}<D:1,0\right\})", "0"))
 
     # Walk back: the link whose far end explains this junction's distance.
-    ex("vc", "v_{c}=D[T_{c}]+w_{c}")
+    ex("vc", "v_{c}=" + cases("h=4:D[T_{c}]+w_{c}", "[0]"))
     ex(
         "pf",
         r"p_{f}(j)=\max(\operatorname{join}(0,[a_{c}[j]...e_{c}[j]][v_{c}[a_{c}[j]...e_{c}[j]]=D[j]]))",
@@ -154,22 +182,26 @@ def search(ex, m, spans):
         "gf",
         "g_{f}(i)=" + cases(
             "i=0:[]",
-            r"\operatorname{mod}(E_{c}[\max(1,i)],2)=1:G_{c}[P_{c}[\max(1,i)]...P_{c}[\max(1,i)]+S_{c}[\max(1,i)]]",
-            r"G_{c}[P_{c}[\max(1,i)]+S_{c}[\max(1,i)]...P_{c}[\max(1,i)]]",
+            r"h_{o}[\max(1,i)]>m_{c}:g_{b}(h_{l}[\max(1,i)])",
+            r"g_{a}(h_{l}[\max(1,i)])",
         ),
     )
+    # Route points are x * 10^5 + y in city metres.
+    ex("Gk", r"G_{k}=10^{5}x_{k}+y_{k}")
+    ex("ga", "g_{a}(i)=G_{k}[P_{c}[i]...P_{c}[i]+S_{c}[i]]")
+    ex("gb", "g_{b}(i)=G_{k}[P_{c}[i]+S_{c}[i]...P_{c}[i]]")
     ex("j0", "j_{0}=j")
     for i in range(1, ROUNDS + 1):
-        ex(f"q{i}", f"q_{{{i}}}=p_{{f}}(j_{{{i - 1}}})")
+        ex(f"q{i}", f"q_{{{i}}}=" + cases(f"h=4:p_{{f}}(j_{{{i - 1}}})", "0"))
         ex(f"j{i}", f"j_{{{i}}}=" + cases(f"q_{{{i}}}>0:T_{{c}}[q_{{{i}}}]", f"j_{{{i - 1}}}"))
     hops = ",".join(f"q_{{{i}}}" for i in range(1, ROUNDS + 1))
     ex("ql", rf"q_{{l}}=[{hops}]")
-    ex("qk", "q_{k}=q_{l}[q_{l}>0]")
-    ex("qc", r"q_{c}=q_{k}[E_{c}[q_{k}]>1]")
+    ex("qk", "q_{k}=h_{l}[q_{l}[q_{l}>0]]")
+    ex("qc", r"q_{c}=q_{k}[E_{c}[q_{k}]>0]")
     jn, qn = f"j_{{{ROUNDS}}}", f"q_{{{ROUNDS}}}"
     # Border junction where the walk leaves this cell, and the link it takes.
     ex("mb", rf"m_{{b}}=\max(1,\operatorname{{total}}(\left\{{B_{{c}}=c_{{u}}:\left\{{B_{{l}}={jn}:[1...{m}],0\right\}},0\right\}}))")
-    ex("mx", "m_{x}=" + cases("O[X_{1}[m_{b}]]+L_{1}[m_{b}]=O[m_{b}]:1", "2"))
+    ex("mx", "m_{x}=" + cases("O[X_{1}[m_{b}]]+Z_{1}[m_{b}]=O[m_{b}]:1", "2"))
     ex("xb", "x_{b}=" + cases("m_{x}=1:X_{1}[m_{b}]", "X_{2}[m_{b}]"))
     ex("xc", "x_{c}=" + cases("m_{x}=1:C_{1}[m_{b}]", "C_{2}[m_{b}]"))
     ex("xp", r"x_{p}=\operatorname{floor}(x_{c}/1000)")
@@ -185,49 +217,53 @@ def search(ex, m, spans):
         + r",c_{u}\to c_{s},D\to \left[\left\{i=l_{s}:0,f\right\}\operatorname{for}i=[1...n_{c}[c_{s}]]\right]"
         + r",s_{0}\to s,g_{0}\to g,b_{0}\to b",
     )
+    # One number says what this tick does. The calculator recompiles whatever
+    # mentions a changed value, so every formula appears once and a list is
+    # only assigned on the ticks that change it.
+    ex(
+        "ev",
+        "e_{v}=" + cases(
+            "h=1:" + cases("c_{t}>0:10", "11"),
+            "h=2:" + cases("c_{o}+c_{d}>0:20", "21"),
+            "h=3:" + cases("c_{t}>0:30", r"D[j]\ge f:31", "32"),
+            "h=4:" + cases(f"{qn}>0:40", "c_{u}=c_{s}:" + cases(f"{jn}=l_{{s}}:41", "42"), "42"),
+            "0",
+        ),
+    )
+    # The cell to open next, or 0.
+    ex(
+        "cn",
+        "c_{n}=" + cases(
+            "e_{v}=42:B_{c}[x_{b}]", "e_{v}=21:c_{g}",
+            "e_{v}=11:" + cases("b=0:0", "c_{b}=c_{s}:0", "c_{b}"), "0",
+        ),
+    )
+    ex(
+        "Dx",
+        "D_{x}=" + cases(
+            r"c_{n}=0:" + cases(f"h=2:D_{{n}}", M),
+            r"e_{v}=11:f+[1...n_{c}[\max(1,c_{n})]]\cdot 0",
+            r"U_{o}(\max(1,c_{n}))",
+        ),
+    )
+    ex("Ox", "O_{x}=" + cases(r"h=1:\left\{B_{c}=c_{s}:D[B_{l}],f\right\}", On))
+    rows = ",".join(f"g_{{f}}(q_{{{i}}})" for i in range(1, ROUNDS + 1))
+    ex("Rx", "R_{x}=" + cases(rf"h=4:\operatorname{{join}}(R,{rows},\left\{{e_{{v}}=42:x_{{g}},[]\right\}})", "[]"))
+    ex("Qx", "Q_{x}=" + cases(r"h=4:\operatorname{join}(Q,10^{6}c_{u}+100P_{c}[q_{c}]+S_{c}[q_{c}])", "[]"))
+    ex("hn", "h_{n}=" + cases("e_{v}=11:2", "e_{v}=21:3", "e_{v}=31:7", "e_{v}=32:4",
+                              "e_{v}=41:6", "e_{v}=42:3", "h"))
     ex(
         "Ta",
-        "T_{a}=" + cases(
-            rf"c_{{t}}>0:D\to {M}",
-            r"(O\to \left\{B_{c}=c_{s}:D[B_{l}],f\right\},h\to 2,"
-            + cases(r"b>0:" + cases("c_{b}=c_{s}:k\\to k+1",
-                                    r"(c_{u}\to c_{b},D\to f+[1...n_{c}[\max(1,c_{b})]]\cdot 0,k\to k+1)"),
-                    r"k\to k+1")
-            + ")",
-        ),
+        r"T_{a}=(h\to h_{n},k\to k+1,"
+        r"\left\{h_{n}>5:r\to 0\right\},"
+        r"\left\{c_{n}>0:c_{u}\to c_{n}\right\},"
+        r"\left\{c_{n}+\left\{e_{v}=10:1,e_{v}=30:1,e_{v}=20:\left\{b>0:1,0\right\},0\right\}>0:D\to D_{x}\right\},"
+        r"\left\{\left\{e_{v}=11:1,e_{v}=20:1,0\right\}=1:O\to O_{x}\right\},"
+        r"\left\{h=4:(R\to R_{x},Q\to Q_{x})\right\},"
+        r"\left\{\left\{e_{v}=21:1,h=4:1,0\right\}=1:j\to j_{n}\right\},"
+        r"\left\{e_{v}=32:\left\{l_{0}=0:l_{0}\to D[j]\right\}\right\})",
     )
-    ex(
-        "Tb",
-        "T_{b}=" + cases(
-            rf"c_{{o}}+c_{{d}}>0:(O\to {On},\left\{{b>0:D\to D_{{n}}\right\}},k\to k+1)",
-            r"(c_{u}\to c_{g},D\to U_{o}(c_{g}),j\to l_{g},h\to 3)",
-        ),
-    )
-    ex(
-        "Tc3",
-        "T_{e}=" + cases(
-            rf"c_{{t}}>0:D\to {M}",
-            r"D[j]\ge f:(h\to 7,r\to 0)",
-            r"(h\to 4,\left\{l_{0}=0:l_{0}\to D[j]\right\})",
-        ),
-    )
-    rows = ",".join(f"g_{{f}}(q_{{{i}}})" for i in range(1, ROUNDS + 1))
-    log = r"Q\to \operatorname{join}(Q,10^{6}c_{u}+100P_{c}[q_{c}]+S_{c}[q_{c}])"
-    ex(
-        "Td",
-        "T_{d}=" + cases(
-            rf"{qn}>0:(R\to \operatorname{{join}}(R,{rows}),{log},j\to {jn},k\to k+1)",
-            rf"c_{{u}}=c_{{s}}:" + cases(
-                rf"{jn}=l_{{s}}:(R\to \operatorname{{join}}(R,{rows}),{log},h\to 6,r\to 0)", "X_{a}"),
-            "X_{a}",
-        ),
-    )
-    ex(
-        "Xa",
-        rf"X_{{a}}=(R\to \operatorname{{join}}(R,{rows},x_{{g}}),{log},"
-        r"c_{u}\to B_{c}[x_{b}],j\to B_{l}[x_{b}],D\to U_{o}(B_{c}[x_{b}]),h\to 3,k\to k+1)",
-    )
-    ex("A", "A=" + cases("p=0:R_{a}", r"k>4000:(h\to 7,r\to 0)",
-                         "h=1:T_{a}", "h=2:T_{b}", "h=3:T_{e}", "h=4:T_{d}"))
+    ex("jn", "j_{n}=" + cases("e_{v}=21:l_{g}", "e_{v}=42:B_{l}[x_{b}]", jn))
+    ex("A", "A=" + cases("p=0:R_{a}", r"k>9000:(h\to 7,r\to 0)", "T_{a}"))
     ex("dirty", "d_{0}=(s-s_{0})^2+(g-g_{0})^2+(b-b_{0})^2")
     ex("p", "p=" + cases("d_{0}>0:0", "h"))
