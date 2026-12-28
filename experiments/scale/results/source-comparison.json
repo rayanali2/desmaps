@@ -1,0 +1,75 @@
+{
+  "note": "Disagreement between sources. Not ground truth.",
+  "trips": 600,
+  "straight_line_m": [
+    500,
+    2500
+  ],
+  "networks": {
+    "city_pednet": {
+      "nodes": 64714,
+      "links": 87096,
+      "largest_component_share": 0.9954,
+      "snap_m": {
+        "median": 0.0,
+        "p90": 0.0,
+        "p99": 0.0
+      },
+      "snapped_within_25m": 1.0
+    },
+    "osm_foot_only": {
+      "nodes": 89911,
+      "links": 121837,
+      "largest_component_share": 1.0,
+      "snap_m": {
+        "median": 52.642,
+        "p90": 184.323,
+        "p99": 325.7
+      },
+      "snapped_within_25m": 0.325
+    },
+    "osm_with_streets": {
+      "nodes": 238815,
+      "links": 360338,
+      "largest_component_share": 1.0,
+      "snap_m": {
+        "median": 11.605,
+        "p90": 86.612,
+        "p99": 131.924
+      },
+      "snapped_within_25m": 0.61
+    }
+  },
+  "comparisons": {
+    "osm_foot_only vs city_pednet": {
+      "trips": 195,
+      "median_difference": 0.006,
+      "absolute_difference": {
+        "median": 0.011,
+        "p90": 0.105,
+        "p99": 0.619
+      },
+      "share_over_10_percent": 0.123
+    },
+    "osm_with_streets vs city_pednet": {
+      "trips": 366,
+      "median_difference": -0.005,
+      "absolute_difference": {
+        "median": 0.011,
+        "p90": 0.09,
+        "p99": 0.298
+      },
+      "share_over_10_percent": 0.087
+    },
+    "osm_foot_only vs osm_with_streets": {
+      "trips": 195,
+      "median_difference": 0.013,
+      "absolute_difference": {
+        "median": 0.013,
+        "p90": 0.114,
+        "p99": 0.624
+      },
+      "share_over_10_percent": 0.128
+    }
+  }
+}
