@@ -2,13 +2,21 @@
 
 28 December 2026. Research and local prototypes only. The shipped graph, map cache and public link are unchanged.
 
+> **Corrected later the same day.** This study said all of Toronto could not fit in one graph with street-level routes. It can. [The city graph](city.md) holds the whole city and finds exact shortest walks inside the calculator. Three assumptions below were wrong for it:
+>
+> - **Network size.** Sidewalks, crossings and driveways repeat a street that is already there. Without them the city is 55,483 junctions, not 238,815.
+> - **Joining tiles.** Square 2 km tiles have 17,685 border junctions. Cells cut where few streets cross have 1,918, and 13,922 shortcuts instead of 2.1 million.
+> - **Saving.** A 4.0 MB state saves to an account. A 5.35 MB one is refused.
+>
+> The rest is kept as it was written.
+
 ## Answer
 
 | Scale | Native Desmos only | Recommendation |
 | --- | --- | --- |
 | A Toronto neighbourhood, about 2 to 3 km across | **Yes.** Real walking routes in 2 to 5 s | Build this first |
 | All of Toronto | **As an atlas** of roughly 200 linked graphs plus one overview graph | Build after the first tile passes its gates |
-| Whole Toronto in one graph with street-level walking routes | **No** | Drop |
+| Whole Toronto in one graph with street-level walking routes | ~~No~~ **Yes**, see the correction above | Built |
 | Ontario or Canada, overview map with cities and main roads | **Plausible**, not prototyped | Later, public-domain data |
 | Ontario or Canada with street-level walking routes | **No**, unless a server sends tiles and routes | Hybrid only |
 
@@ -108,7 +116,7 @@ There is no ground truth here, only two independent sources: OpenStreetMap and t
 
 **Hard limit of the atlas:** a link cannot carry the chosen start and end into the next graph. Trips that leave a tile need one of these, stated plainly on the map: a coarse "approximate" route on the overview, or a fixed link out to another map.
 
-**Why not two-level routing for the whole city?** Joining 2 km tiles needs 17,685 border junctions and about 2.1 million shortcuts. That is over 200 full lists before any map is drawn. Larger tiles barely reduce it.
+**Why not two-level routing for the whole city?** (Wrong, see the correction above.) Joining 2 km tiles needs 17,685 border junctions and about 2.1 million shortcuts. That is over 200 full lists before any map is drawn. Larger tiles barely reduce it.
 
 ## Optional hybrid
 
@@ -161,7 +169,7 @@ Each release ships only if its gate passes. A failure stops the work there and l
 
 | Risk | Why it matters | Response |
 | --- | --- | --- |
-| Save size limit | No official figure was found and saving was not tested, since it needs an account | First check in release 0 |
+| Save size limit | No official figure was found. Tested since: 4.0 MB saves, 5.35 MB is refused | Keep states under 4.0 MB |
 | Map and routing together | Each was timed alone. Together they will be slower | Second check in release 0 |
 | Phones and slow laptops | Only a fast Mac was tested | Test before release 1, or say desktop only |
 | Desmos changes | The state format, `width` and `height` are not promised to stay the same | Rerun the browser tests before each release |
