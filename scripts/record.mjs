@@ -3,6 +3,7 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
 import { openCalculator, install, clickMath } from '../demo/browser.mjs'
+import { control } from '../tests/controls.mjs'
 import assert from 'node:assert/strict'
 
 const { browser, page } = await openCalculator()
@@ -34,7 +35,7 @@ let capture,
 try {
   await install(page, graph)
   await wait(850)
-  await press(867, 85, 180)
+  await press(...control(graph, 'swap'), 180)
   const fps = 16
   const encoder = spawn(
     'ffmpeg',
@@ -83,15 +84,15 @@ try {
   await wait(1300)
   await pin(43)
   await pin(93)
-  await press(360, 788, 200)
+  await press(...control(graph, 'goBtnlbl0'), 200)
   await result(479)
   await wait(3000)
-  await press(851, 788, 1550)
-  await press(360, 788, 200)
+  await press(...control(graph, 'blockBtnlbl0'), 1550)
+  await press(...control(graph, 'goBtnlbl0'), 200)
   await result(529)
   await wait(3000)
-  await press(688, 788, 900)
-  await press(360, 788, 200)
+  await press(...control(graph, 'dijkstraBtnlbl0'), 900)
+  await press(...control(graph, 'goBtnlbl0'), 200)
   await result(529)
   await wait(1300)
   const folder = page.getByText(/Actions\s+\/\s+run · step · reset/).first()

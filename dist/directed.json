@@ -22,12 +22,12 @@
       {
         "type": "text",
         "id": "help",
-        "text": "Click a start pin and an end pin, then Run. Try Block path and Run again. Leave the ticker playing for automatic search."
+        "text": "1   Click a pin for A, then a pin for B.\n2   Press Run.\n3   Press Block path, then Reroute."
       },
       {
         "type": "text",
         "id": "legend",
-        "text": "G   Run / pause       S   Step       Z   Reset"
+        "text": "The same controls as actions: run or pause, step, reset."
       },
       {
         "type": "expression",
@@ -39,18 +39,13 @@
         "type": "expression",
         "id": "single",
         "latex": "S",
-        "color": "#007F9B"
+        "color": "#446079"
       },
       {
         "type": "expression",
         "id": "clear",
         "latex": "Z,a\\to 0",
         "color": "#446079"
-      },
-      {
-        "type": "text",
-        "id": "key",
-        "text": "Green starts the walk. Red ends it. Gold marks the next node."
       },
       {
         "type": "folder",
@@ -289,6 +284,27 @@
         "folderId": "machine"
       },
       {
+        "type": "expression",
+        "id": "o_p",
+        "latex": "o_{p}=0",
+        "color": "#25395A",
+        "folderId": "machine"
+      },
+      {
+        "type": "expression",
+        "id": "o_l",
+        "latex": "o_{l}=0",
+        "color": "#25395A",
+        "folderId": "machine"
+      },
+      {
+        "type": "expression",
+        "id": "o_h",
+        "latex": "o_{h}=[0,0,0,0,0,0,0]",
+        "color": "#25395A",
+        "folderId": "machine"
+      },
+      {
         "type": "folder",
         "id": "search",
         "title": "Search   /   choose minimum · relax outgoing paths",
@@ -463,6 +479,68 @@
       },
       {
         "type": "folder",
+        "id": "closure_choice",
+        "title": "Closure   /   which path Block closes · open route to compare",
+        "collapsed": true
+      },
+      {
+        "type": "expression",
+        "id": "onroute",
+        "latex": "c_{p}=B[Q[Q>0]]",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "detourable",
+        "latex": "N=[1,1,1,0,0,0,0]",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "closable",
+        "latex": "c_{q}=c_{p}[N[c_{p}]=1]",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "target",
+        "latex": "q=\\left\\{p=3:\\left\\{H[5]=1:5,\\operatorname{length}(c_{q})>0:c_{q}[\\operatorname{ceil}(\\operatorname{length}(c_{q})/2)],\\operatorname{length}(c_{p})>0:c_{p}[\\operatorname{ceil}(\\operatorname{length}(c_{p})/2)],5\\right\\},5\\right\\}",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "nextstep",
+        "latex": "n_{x}=\\left\\{p=3:\\left\\{b>0:0,s=g:0,1\\right\\},p=4:\\left\\{b>0:1,0\\right\\},0\\right\\}",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "toggleclosure",
+        "latex": "M=\\left\\{n_{x}+b>0:(Z,b\\to \\left\\{b=0:q,0\\right\\},o_{p}\\to \\left\\{p=3:\\left\\{b=0:1000s+g,o_{p}\\right\\},o_{p}\\right\\},o_{l}\\to \\left\\{p=3:\\left\\{b=0:l,o_{l}\\right\\},o_{l}\\right\\},o_{h}\\to \\left\\{p=3:\\left\\{b=0:H,o_{h}\\right\\},o_{h}\\right\\})\\right\\}",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "compare",
+        "latex": "o=\\left\\{b>0:\\left\\{o_{p}=1000s+g:1,0\\right\\},0\\right\\}",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "expression",
+        "id": "extra",
+        "latex": "o_{d}=\\operatorname{round}(l)-\\operatorname{round}(o_{l})",
+        "color": "#25395A",
+        "folderId": "closure_choice"
+      },
+      {
+        "type": "folder",
         "id": "network",
         "title": "Network   /   coordinates · directed edges · adjacency",
         "collapsed": true
@@ -524,9 +602,16 @@
       },
       {
         "type": "expression",
+        "id": "unit",
+        "latex": "w_{u}=\\min(\\operatorname{width}/1000,\\operatorname{height}/860)",
+        "color": "#25395A",
+        "folderId": "campus"
+      },
+      {
+        "type": "expression",
         "id": "ground",
-        "latex": "\\operatorname{polygon}((40,716),(46,730),(60,736),(940,736),(954,730),(960,716),(960,144),(954,130),(940,124),(60,124),(46,130),(40,144))",
-        "color": "#ECF4EF",
+        "latex": "\\operatorname{polygon}((2000,760),(-1000,760),(-1000,140),(2000,140))",
+        "color": "#EDF3EE",
         "fill": true,
         "fillOpacity": "1",
         "lines": false,
@@ -537,28 +622,28 @@
       {
         "type": "expression",
         "id": "segXa",
-        "latex": "X_{a}=[243.0585,155.8117,243.0585,243.0585,243.0585,443.4351,243.0585,243.0585,443.4351,643.8117,443.4351,643.8117,643.8117,744]",
+        "latex": "X_{a}=[228.8464,140.1693,228.8464,228.8464,228.8464,432.5078,228.8464,228.8464,432.5078,636.1693,432.5078,636.1693,636.1693,738]",
         "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
         "id": "segYa",
-        "latex": "Y_{a}=[387.3766,675,387.3766,587.7532,387.3766,387.3766,387.3766,187,587.7532,587.7532,187,187,387.3766,387.3766]",
+        "latex": "Y_{a}=[401.6614,694,401.6614,605.3229,401.6614,401.6614,401.6614,198,605.3229,605.3229,198,198,401.6614,401.6614]",
         "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
         "id": "segXb",
-        "latex": "X_{b}=[155.8117,443.4351,243.0585,443.4351,443.4351,443.4351,243.0585,443.4351,643.8117,643.8117,643.8117,643.8117,744,844.1883]",
+        "latex": "X_{b}=[140.1693,432.5078,228.8464,432.5078,432.5078,432.5078,228.8464,432.5078,636.1693,636.1693,636.1693,636.1693,738,839.8307]",
         "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
         "id": "segYb",
-        "latex": "Y_{b}=[675,587.7532,587.7532,587.7532,387.3766,587.7532,187,187,587.7532,387.3766,187,387.3766,387.3766,387.3766]",
+        "latex": "Y_{b}=[694,605.3229,605.3229,605.3229,401.6614,605.3229,198,198,605.3229,401.6614,198,401.6614,401.6614,401.6614]",
         "color": "#25395A",
         "folderId": "campus"
       },
@@ -572,36 +657,37 @@
       {
         "type": "expression",
         "id": "posX",
-        "latex": "X_{m}=[243.0585,443.4351,443.4351,643.8117,844.1883]",
+        "latex": "X_{m}=[228.8464,432.5078,432.5078,636.1693,839.8307]",
+        "color": "#25395A",
+        "folderId": "campus"
+      },
+      {
+        "type": "expression",
+        "id": "midX",
+        "latex": "X_{c}=[140.1693,228.8464,432.5078,228.8464,636.1693,636.1693,738]",
         "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
         "id": "posY",
-        "latex": "Y_{m}=[387.3766,587.7532,187,387.3766,387.3766]",
+        "latex": "Y_{m}=[401.6614,605.3229,198,401.6614,401.6614]",
         "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
-        "id": "border",
-        "latex": "(X_{a},Y_{a})(1-t)+(X_{b},Y_{b})t",
-        "color": "#8CA4B4",
-        "lineWidth": "5.2",
-        "lineOpacity": "1",
-        "parametricDomain": {
-          "min": "0",
-          "max": "1"
-        },
+        "id": "midY",
+        "latex": "Y_{c}=[694,605.3229,401.6614,198,605.3229,198,401.6614]",
+        "color": "#25395A",
         "folderId": "campus"
       },
       {
         "type": "expression",
         "id": "roads",
         "latex": "(X_{a},Y_{a})(1-t)+(X_{b},Y_{b})t",
-        "color": "#FFFFFF",
-        "lineWidth": "2.8",
+        "color": "#9FB2BC",
+        "lineWidth": "3w_{u}",
         "lineOpacity": "1",
         "parametricDomain": {
           "min": "0",
@@ -617,19 +703,30 @@
       },
       {
         "type": "expression",
-        "id": "visited",
-        "latex": "(X_{m}[C=1],Y_{m}[C=1])\\left\\{0<p<5\\right\\}",
-        "color": "#007F9B",
-        "pointSize": "6.3",
-        "pointOpacity": "0.84",
+        "id": "previous",
+        "latex": "B_{o}=\\left\\{o=1:o_{h}[B_{s}],0B_{s}\\right\\}",
+        "color": "#25395A",
         "folderId": "overlays"
       },
       {
         "type": "expression",
-        "id": "current",
-        "latex": "(X_{m}[u],Y_{m}[u])\\left\\{p=1\\right\\}",
-        "color": "#E18A0B",
-        "pointSize": "15",
+        "id": "openroute",
+        "latex": "(X_{a}[B_{o}=1],Y_{a}[B_{o}=1])(1-t)+(X_{b}[B_{o}=1],Y_{b}[B_{o}=1])t",
+        "color": "#7B9BE0",
+        "lineWidth": "4w_{u}",
+        "lineOpacity": "1",
+        "parametricDomain": {
+          "min": "0",
+          "max": "1"
+        },
+        "folderId": "overlays"
+      },
+      {
+        "type": "expression",
+        "id": "visited",
+        "latex": "(X_{m}[C=1],Y_{m}[C=1])\\left\\{0<p<5\\right\\}",
+        "color": "#5F8FF5",
+        "pointSize": "7w_{u}",
         "pointOpacity": "1",
         "folderId": "overlays"
       },
@@ -642,23 +739,10 @@
       },
       {
         "type": "expression",
-        "id": "closure",
-        "latex": "(X_{a}[B_{s}=b],Y_{a}[B_{s}=b])(1-t)+(X_{b}[B_{s}=b],Y_{b}[B_{s}=b])t",
-        "color": "#E04335",
-        "lineWidth": "7",
-        "lineOpacity": "1",
-        "parametricDomain": {
-          "min": "0",
-          "max": "1"
-        },
-        "folderId": "overlays"
-      },
-      {
-        "type": "expression",
         "id": "halo",
         "latex": "(X_{a}[B_{r}=1],Y_{a}[B_{r}=1])(1-t)+(X_{b}[B_{r}=1],Y_{b}[B_{r}=1])t",
         "color": "#FFFFFF",
-        "lineWidth": "10",
+        "lineWidth": "12w_{u}",
         "lineOpacity": "1",
         "parametricDomain": {
           "min": "0",
@@ -671,12 +755,34 @@
         "id": "route",
         "latex": "(X_{a}[B_{r}=1],Y_{a}[B_{r}=1])(1-t)+(X_{b}[B_{r}=1],Y_{b}[B_{r}=1])t",
         "color": "#1559F7",
-        "lineWidth": "6.4",
+        "lineWidth": "7.5w_{u}",
         "lineOpacity": "1",
         "parametricDomain": {
           "min": "0",
           "max": "1"
         },
+        "folderId": "overlays"
+      },
+      {
+        "type": "expression",
+        "id": "closure",
+        "latex": "(X_{a}[B_{s}=b],Y_{a}[B_{s}=b])(1-t)+(X_{b}[B_{s}=b],Y_{b}[B_{s}=b])t",
+        "color": "#C8321F",
+        "lineWidth": "8w_{u}",
+        "lineOpacity": "1",
+        "parametricDomain": {
+          "min": "0",
+          "max": "1"
+        },
+        "folderId": "overlays"
+      },
+      {
+        "type": "expression",
+        "id": "current",
+        "latex": "(X_{m}[u],Y_{m}[u])\\left\\{p=1\\right\\}",
+        "color": "#E8960C",
+        "pointSize": "17w_{u}",
+        "pointOpacity": "1",
         "folderId": "overlays"
       },
       {
@@ -694,15 +800,43 @@
       },
       {
         "type": "expression",
+        "id": "pinnodes",
+        "latex": "L_{n}=[1,2,3,4,5]",
+        "color": "#25395A",
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "pinrings",
+        "latex": "(X_{m}[L_{n}],Y_{m}[L_{n}])",
+        "color": "#142F49",
+        "pointSize": "15w_{u}",
+        "pointOpacity": "1",
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
         "id": "pin1",
         "latex": "(X_{m}[1],Y_{m}[1])",
-        "color": "#142F49",
-        "pointSize": "11",
+        "color": "#FFFFFF",
+        "pointSize": "9w_{u}",
         "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(1)",
+          "description": "Node 1"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "name1",
+        "latex": "(X_{m}[1],Y_{m}[1]+\\left\\{s=1:26,g=1:26,18\\right\\})",
+        "color": "#142F49",
+        "hidden": true,
         "showLabel": true,
         "label": "1",
-        "labelSize": "1",
-        "labelOrientation": "above",
+        "labelSize": "1w_{u}",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(1)",
@@ -714,13 +848,25 @@
         "type": "expression",
         "id": "pin2",
         "latex": "(X_{m}[2],Y_{m}[2])",
-        "color": "#142F49",
-        "pointSize": "11",
+        "color": "#FFFFFF",
+        "pointSize": "9w_{u}",
         "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(2)",
+          "description": "Node 2"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "name2",
+        "latex": "(X_{m}[2],Y_{m}[2]+\\left\\{s=2:26,g=2:26,18\\right\\})",
+        "color": "#142F49",
+        "hidden": true,
         "showLabel": true,
         "label": "2",
-        "labelSize": "1",
-        "labelOrientation": "above",
+        "labelSize": "1w_{u}",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(2)",
@@ -732,13 +878,25 @@
         "type": "expression",
         "id": "pin3",
         "latex": "(X_{m}[3],Y_{m}[3])",
-        "color": "#142F49",
-        "pointSize": "11",
+        "color": "#FFFFFF",
+        "pointSize": "9w_{u}",
         "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(3)",
+          "description": "Node 3"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "name3",
+        "latex": "(X_{m}[3],Y_{m}[3]+\\left\\{s=3:26,g=3:26,18\\right\\})",
+        "color": "#142F49",
+        "hidden": true,
         "showLabel": true,
         "label": "3",
-        "labelSize": "1",
-        "labelOrientation": "above",
+        "labelSize": "1w_{u}",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(3)",
@@ -750,13 +908,25 @@
         "type": "expression",
         "id": "pin4",
         "latex": "(X_{m}[4],Y_{m}[4])",
-        "color": "#142F49",
-        "pointSize": "11",
+        "color": "#FFFFFF",
+        "pointSize": "9w_{u}",
         "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(4)",
+          "description": "Node 4"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "name4",
+        "latex": "(X_{m}[4],Y_{m}[4]+\\left\\{s=4:26,g=4:26,18\\right\\})",
+        "color": "#142F49",
+        "hidden": true,
         "showLabel": true,
         "label": "4",
-        "labelSize": "1",
-        "labelOrientation": "above",
+        "labelSize": "1w_{u}",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(4)",
@@ -768,13 +938,9 @@
         "type": "expression",
         "id": "pin5",
         "latex": "(X_{m}[5],Y_{m}[5])",
-        "color": "#142F49",
-        "pointSize": "11",
+        "color": "#FFFFFF",
+        "pointSize": "9w_{u}",
         "pointOpacity": "1",
-        "showLabel": true,
-        "label": "5",
-        "labelSize": "1",
-        "labelOrientation": "above",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(5)",
@@ -784,15 +950,155 @@
       },
       {
         "type": "expression",
+        "id": "name5",
+        "latex": "(X_{m}[5],Y_{m}[5]+\\left\\{s=5:26,g=5:26,18\\right\\})",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "5",
+        "labelSize": "1w_{u}",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(5)",
+          "description": "Node 5"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "offerring",
+        "latex": "(X_{c}[q],Y_{c}[q])\\left\\{n_{x}=1\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#C8321F",
+        "pointSize": "24w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "offerdot",
+        "latex": "(X_{c}[q],Y_{c}[q])\\left\\{n_{x}=1\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#FFFFFF",
+        "pointSize": "19w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "offermark",
+        "latex": "(X_{c}[q],Y_{c}[q])\\left\\{n_{x}=1\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "✕",
+        "labelSize": "0.8w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "✕"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "offertext",
+        "latex": "(X_{c}[q],Y_{c}[q]-23)\\left\\{n_{x}=1\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Block here",
+        "labelSize": "0.9w_{u}",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "closedring",
+        "latex": "(X_{c}[b],Y_{c}[b])\\left\\{b>0\\right\\}",
+        "color": "#FFFFFF",
+        "pointSize": "24w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Reopen this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "closeddot",
+        "latex": "(X_{c}[b],Y_{c}[b])\\left\\{b>0\\right\\}",
+        "color": "#C8321F",
+        "pointSize": "19w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Reopen this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "closedmark",
+        "latex": "(X_{c}[b],Y_{c}[b])\\left\\{b>0\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "✕",
+        "labelSize": "0.8w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "✕"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "closedtext",
+        "latex": "(X_{c}[b],Y_{c}[b]-23)\\left\\{b>0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Closed",
+        "labelSize": "0.9w_{u}",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Reopen this path"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
         "id": "rings",
         "latex": "(X_{m}[s],Y_{m}[s])",
         "color": "#FFFFFF",
-        "pointSize": "27",
+        "pointSize": "32w_{u}",
         "pointOpacity": "1",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(s)",
-          "description": "Select s"
+          "description": "Select A"
         },
         "folderId": "landmarks"
       },
@@ -800,13 +1106,31 @@
         "type": "expression",
         "id": "pins",
         "latex": "(X_{m}[s],Y_{m}[s])",
-        "color": "#00855D",
-        "pointSize": "21",
+        "color": "#007A55",
+        "pointSize": "26w_{u}",
         "pointOpacity": "1",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(s)",
-          "description": "Select s"
+          "description": "Select A"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "letters",
+        "latex": "(X_{m}[s],Y_{m}[s])",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "A",
+        "labelSize": "0.95w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(s)",
+          "description": "A"
         },
         "folderId": "landmarks"
       },
@@ -815,12 +1139,12 @@
         "id": "ringg",
         "latex": "(X_{m}[g],Y_{m}[g])",
         "color": "#FFFFFF",
-        "pointSize": "23",
+        "pointSize": "32w_{u}",
         "pointOpacity": "1",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(g)",
-          "description": "Select g"
+          "description": "Select B"
         },
         "folderId": "landmarks"
       },
@@ -828,15 +1152,616 @@
         "type": "expression",
         "id": "ping",
         "latex": "(X_{m}[g],Y_{m}[g])",
-        "color": "#E04335",
-        "pointSize": "17",
+        "color": "#9C1F74",
+        "pointSize": "26w_{u}",
         "pointOpacity": "1",
         "clickableInfo": {
           "enabled": true,
           "latex": "F_{p}(g)",
-          "description": "Select g"
+          "description": "Select B"
         },
         "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "letterg",
+        "latex": "(X_{m}[g],Y_{m}[g])",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "B",
+        "labelSize": "0.95w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(g)",
+          "description": "B"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "folder",
+        "id": "trip",
+        "title": "Trip   /   choose A and B",
+        "collapsed": true
+      },
+      {
+        "type": "expression",
+        "id": "header",
+        "latex": "\\operatorname{polygon}((2000,1552),(-1000,1552),(-1000,752),(2000,752))",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "headerline",
+        "latex": "\\operatorname{polygon}((2000,752.6),(-1000,752.6),(-1000,751.4),(2000,751.4))",
+        "color": "#C9D5DB",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "icon",
+        "latex": "[(43,797),(53,814),(65,799),(75,816)]",
+        "color": "#1559F7",
+        "lines": true,
+        "points": false,
+        "lineWidth": "4w_{u}",
+        "lineOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "iconstart",
+        "latex": "(43,797)",
+        "color": "#007A55",
+        "pointSize": "10w_{u}",
+        "pointOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "iconend",
+        "latex": "(75,816)",
+        "color": "#9C1F74",
+        "pointSize": "10w_{u}",
+        "pointOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "wordmark",
+        "latex": "(84,815)",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "DesMaps",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "subhead",
+        "latex": "(84,790)",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Synthetic test graph",
+        "labelSize": "0.8w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "track",
+        "latex": "\\operatorname{polygon}((936,824),(934.934,829.358),(931.899,833.899),(927.358,836.934),(922,838),(296,838),(290.642,836.934),(286.101,833.899),(283.066,829.358),(282,824),(282,788),(283.066,782.642),(286.101,778.101),(290.642,775.066),(296,774),(922,774),(927.358,775.066),(931.899,778.101),(934.934,782.642),(936,788))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabs",
+        "latex": "\\operatorname{polygon}((576,823),(575.239,826.827),(573.071,830.071),(569.827,832.239),(566,833),(296,833),(292.173,832.239),(288.929,830.071),(286.761,826.827),(286,823),(286,789),(286.761,785.173),(288.929,781.929),(292.173,779.761),(296,779),(566,779),(569.827,779.761),(573.071,781.929),(575.239,785.173),(576,789))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Choose the start next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabons",
+        "latex": "\\operatorname{polygon}((576,823),(575.239,826.827),(573.071,830.071),(569.827,832.239),(566,833),(296,833),(292.173,832.239),(288.929,830.071),(286.761,826.827),(286,823),(286,789),(286.761,785.173),(288.929,781.929),(292.173,779.761),(296,779),(566,779),(569.827,779.761),(573.071,781.929),(575.239,785.173),(576,789))\\left\\{a=0\\right\\}",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Choose the start next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabbars",
+        "latex": "\\operatorname{polygon}((562,782.05),(561.871,782.701),(561.502,783.252),(560.951,783.621),(560.3,783.75),(301.7,783.75),(301.049,783.621),(300.498,783.252),(300.129,782.701),(300,782.05),(300,781.95),(300.129,781.299),(300.498,780.748),(301.049,780.379),(301.7,780.25),(560.3,780.25),(560.951,780.379),(561.502,780.748),(561.871,781.299),(562,781.95))\\left\\{a=0\\right\\}",
+        "color": "#007A55",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Choose the start next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "badges",
+        "latex": "(312,808)",
+        "color": "#007A55",
+        "pointSize": "28w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Choose the start next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "badgeletters",
+        "latex": "(312,808)",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "A",
+        "labelSize": "1w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "A"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "captions",
+        "latex": "(331,820)\\left\\{a=0\\right\\}",
+        "color": "#007A55",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Start  ·  click a pin",
+        "labelSize": "0.78w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Start  ·  click a pin"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "captionoffs",
+        "latex": "(331,820)\\left\\{a=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Start",
+        "labelSize": "0.78w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Start"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "trips1",
+        "latex": "(331,799)\\left\\{s=1\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 1",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Node 1"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "trips2",
+        "latex": "(331,799)\\left\\{s=2\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 2",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Node 2"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "trips3",
+        "latex": "(331,799)\\left\\{s=3\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 3",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Node 3"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "trips4",
+        "latex": "(331,799)\\left\\{s=4\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 4",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Node 4"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "trips5",
+        "latex": "(331,799)\\left\\{s=5\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 5",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Node 5"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripothers",
+        "latex": "(331,799)\\left\\{\\operatorname{total}(\\left\\{L_{n}=s:1,0\\right\\})=0\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Path node ${s}",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 0",
+          "description": "Path node ${s}"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabg",
+        "latex": "\\operatorname{polygon}((932,823),(931.239,826.827),(929.071,830.071),(925.827,832.239),(922,833),(652,833),(648.173,832.239),(644.929,830.071),(642.761,826.827),(642,823),(642,789),(642.761,785.173),(644.929,781.929),(648.173,779.761),(652,779),(922,779),(925.827,779.761),(929.071,781.929),(931.239,785.173),(932,789))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Choose the end next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabong",
+        "latex": "\\operatorname{polygon}((932,823),(931.239,826.827),(929.071,830.071),(925.827,832.239),(922,833),(652,833),(648.173,832.239),(644.929,830.071),(642.761,826.827),(642,823),(642,789),(642.761,785.173),(644.929,781.929),(648.173,779.761),(652,779),(922,779),(925.827,779.761),(929.071,781.929),(931.239,785.173),(932,789))\\left\\{a=1\\right\\}",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Choose the end next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tabbarg",
+        "latex": "\\operatorname{polygon}((918,782.05),(917.871,782.701),(917.502,783.252),(916.951,783.621),(916.3,783.75),(657.7,783.75),(657.049,783.621),(656.498,783.252),(656.129,782.701),(656,782.05),(656,781.95),(656.129,781.299),(656.498,780.748),(657.049,780.379),(657.7,780.25),(916.3,780.25),(916.951,780.379),(917.502,780.748),(917.871,781.299),(918,781.95))\\left\\{a=1\\right\\}",
+        "color": "#9C1F74",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Choose the end next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "badgeg",
+        "latex": "(668,808)",
+        "color": "#9C1F74",
+        "pointSize": "28w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Choose the end next"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "badgeletterg",
+        "latex": "(668,808)",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "B",
+        "labelSize": "1w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "B"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "captiong",
+        "latex": "(687,820)\\left\\{a=1\\right\\}",
+        "color": "#9C1F74",
+        "hidden": true,
+        "showLabel": true,
+        "label": "End  ·  click a pin",
+        "labelSize": "0.78w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "End  ·  click a pin"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "captionoffg",
+        "latex": "(687,820)\\left\\{a=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "End",
+        "labelSize": "0.78w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "End"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripg1",
+        "latex": "(687,799)\\left\\{g=1\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 1",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Node 1"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripg2",
+        "latex": "(687,799)\\left\\{g=2\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 2",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Node 2"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripg3",
+        "latex": "(687,799)\\left\\{g=3\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 3",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Node 3"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripg4",
+        "latex": "(687,799)\\left\\{g=4\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 4",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Node 4"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripg5",
+        "latex": "(687,799)\\left\\{g=5\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Node 5",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Node 5"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "tripotherg",
+        "latex": "(687,799)\\left\\{\\operatorname{total}(\\left\\{L_{n}=g:1,0\\right\\})=0\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Path node ${g}",
+        "labelSize": "0.98w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "a\\to 1",
+          "description": "Path node ${g}"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "swapBtn",
+        "latex": "(609,806)",
+        "color": "#FFFFFF",
+        "pointSize": "40w_{u}",
+        "pointOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,s\\to g,g\\to s,a\\to 0)",
+          "description": "Swap A and B"
+        },
+        "folderId": "trip"
+      },
+      {
+        "type": "expression",
+        "id": "swap",
+        "latex": "(609,806)",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "⇄",
+        "labelSize": "1.25w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,s\\to g,g\\to s,a\\to 0)",
+          "description": "⇄"
+        },
+        "folderId": "trip"
       },
       {
         "type": "folder",
@@ -846,62 +1771,50 @@
       },
       {
         "type": "expression",
-        "id": "wordmark",
-        "latex": "(164,803)",
-        "color": "#142F49",
-        "hidden": true,
-        "showLabel": true,
-        "label": "DesMaps",
-        "labelSize": "1.85",
-        "suppressTextOutline": true,
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "subhead",
-        "latex": "(164,768)",
-        "color": "#446079",
-        "hidden": true,
-        "showLabel": true,
-        "label": "SYNTHETIC   /   TEST GRAPH",
-        "labelSize": "0.79",
-        "suppressTextOutline": true,
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "icon",
-        "latex": "[(55,791),(66,810),(79,794),(90,813)]",
-        "color": "#1559F7",
-        "lines": true,
-        "points": false,
-        "lineWidth": "4",
+        "id": "footer",
+        "latex": "\\operatorname{polygon}((2000,148),(-1000,148),(-1000,-652),(2000,-652))",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
         "lineOpacity": "1",
         "folderId": "controls"
       },
       {
         "type": "expression",
-        "id": "iconstart",
-        "latex": "(55,791)",
-        "color": "#00855D",
-        "pointSize": "10",
-        "pointOpacity": "1",
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "iconend",
-        "latex": "(90,813)",
-        "color": "#E04335",
-        "pointSize": "10",
-        "pointOpacity": "1",
+        "id": "footerline",
+        "latex": "\\operatorname{polygon}((2000,148.6),(-1000,148.6),(-1000,147.4),(2000,147.4))",
+        "color": "#C9D5DB",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "goBtn",
-        "latex": "\\operatorname{polygon}((305,801),(308.3,808.7),(316,812),(404,812),(411.7,808.7),(415,801),(415,775),(411.7,767.3),(404,764),(316,764),(308.3,767.3),(305,775))",
-        "color": "#D4E5FF",
+        "latex": "\\operatorname{polygon}((756,118),(755.087,122.592),(752.485,126.485),(748.592,129.087),(744,130),(618,130),(613.408,129.087),(609.515,126.485),(606.913,122.592),(606,118),(606,86),(606.913,81.408),(609.515,77.515),(613.408,74.913),(618,74),(744,74),(748.592,74.913),(752.485,77.515),(755.087,81.408),(756,86))",
+        "color": "#DFE9FF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "G",
+          "description": "Run"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "goBtnon",
+        "latex": "\\operatorname{polygon}((756,118),(755.087,122.592),(752.485,126.485),(748.592,129.087),(744,130),(618,130),(613.408,129.087),(609.515,126.485),(606.913,122.592),(606,118),(606,86),(606.913,81.408),(609.515,77.515),(613.408,74.913),(618,74),(744,74),(748.592,74.913),(752.485,77.515),(755.087,81.408),(756,86))\\left\\{p<3\\right\\}",
+        "color": "#1559F7",
         "fill": true,
         "fillOpacity": "1",
         "lines": false,
@@ -917,12 +1830,13 @@
       {
         "type": "expression",
         "id": "goBtnlbl0",
-        "latex": "(360,788)\\left\\{r=0\\right\\}",
-        "color": "#1559F7",
+        "latex": "(681,102)\\left\\{p=0\\right\\}\\left\\{b=0\\right\\}\\left\\{r=0\\right\\}",
+        "color": "#FFFFFF",
         "hidden": true,
         "showLabel": true,
         "label": "Run",
-        "labelSize": "1",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
         "suppressTextOutline": true,
         "clickableInfo": {
           "enabled": true,
@@ -934,12 +1848,31 @@
       {
         "type": "expression",
         "id": "goBtnlbl1",
-        "latex": "(360,788)\\left\\{r=1\\right\\}",
-        "color": "#1559F7",
+        "latex": "(681,102)\\left\\{p=0\\right\\}\\left\\{b>0\\right\\}\\left\\{r=0\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Reroute",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "G",
+          "description": "Reroute"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "goBtnlbl2",
+        "latex": "(681,102)\\left\\{p<3\\right\\}\\left\\{r=1\\right\\}",
+        "color": "#FFFFFF",
         "hidden": true,
         "showLabel": true,
         "label": "Pause",
-        "labelSize": "1",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
         "suppressTextOutline": true,
         "clickableInfo": {
           "enabled": true,
@@ -950,9 +1883,320 @@
       },
       {
         "type": "expression",
+        "id": "goBtnlbl3",
+        "latex": "(681,102)\\left\\{0<p<3\\right\\}\\left\\{r=0\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Resume",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "G",
+          "description": "Resume"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "goBtnlbl4",
+        "latex": "(681,102)\\left\\{p>2\\right\\}",
+        "color": "#1559F7",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Run again",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "G",
+          "description": "Run again"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtn",
+        "latex": "\\operatorname{polygon}((936,118),(935.087,122.592),(932.485,126.485),(928.592,129.087),(924,130),(778,130),(773.408,129.087),(769.515,126.485),(766.913,122.592),(766,118),(766,86),(766.913,81.408),(769.515,77.515),(773.408,74.913),(778,74),(924,74),(928.592,74.913),(932.485,77.515),(935.087,81.408),(936,86))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnon",
+        "latex": "\\operatorname{polygon}((936,118),(935.087,122.592),(932.485,126.485),(928.592,129.087),(924,130),(778,130),(773.408,129.087),(769.515,126.485),(766.913,122.592),(766,118),(766,86),(766.913,81.408),(769.515,77.515),(773.408,74.913),(778,74),(924,74),(928.592,74.913),(932.485,77.515),(935.087,81.408),(936,86))\\left\\{b>0\\right\\}",
+        "color": "#FBE6E1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnonon",
+        "latex": "\\operatorname{polygon}((936,118),(935.087,122.592),(932.485,126.485),(928.592,129.087),(924,130),(778,130),(773.408,129.087),(769.515,126.485),(766.913,122.592),(766,118),(766,86),(766.913,81.408),(769.515,77.515),(773.408,74.913),(778,74),(924,74),(928.592,74.913),(932.485,77.515),(935.087,81.408),(936,86))\\left\\{n_{x}=1\\right\\}",
+        "color": "#C8321F",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnlbl0",
+        "latex": "(851,102)\\left\\{b=0\\right\\}\\left\\{n_{x}=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Block path",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnlbl1",
+        "latex": "(851,102)\\left\\{b=0\\right\\}\\left\\{n_{x}=1\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Block path",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Block path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnlbl2",
+        "latex": "(851,102)\\left\\{b>0\\right\\}\\left\\{n_{x}=0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Reopen path",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Reopen path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "blockBtnlbl3",
+        "latex": "(851,102)\\left\\{b>0\\right\\}\\left\\{n_{x}=1\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Reopen path",
+        "labelSize": "1.15w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "M",
+          "description": "Reopen path"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "modetrack",
+        "latex": "\\operatorname{polygon}((210,44),(209.239,47.827),(207.071,51.071),(203.827,53.239),(200,54),(50,54),(46.173,53.239),(42.929,51.071),(40.761,47.827),(40,44),(40,28),(40.761,24.173),(42.929,20.929),(46.173,18.761),(50,18),(200,18),(203.827,18.761),(207.071,20.929),(209.239,24.173),(210,28))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "astarBtn",
+        "latex": "\\operatorname{polygon}((103,43),(102.391,46.061),(100.657,48.657),(98.061,50.391),(95,51),(51,51),(47.939,50.391),(45.343,48.657),(43.609,46.061),(43,43),(43,29),(43.609,25.939),(45.343,23.343),(47.939,21.609),(51,21),(95,21),(98.061,21.609),(100.657,23.343),(102.391,25.939),(103,29))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 1)",
+          "description": "A*"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "astarBtnon",
+        "latex": "\\operatorname{polygon}((103,43),(102.391,46.061),(100.657,48.657),(98.061,50.391),(95,51),(51,51),(47.939,50.391),(45.343,48.657),(43.609,46.061),(43,43),(43,29),(43.609,25.939),(45.343,23.343),(47.939,21.609),(51,21),(95,21),(98.061,21.609),(100.657,23.343),(102.391,25.939),(103,29))\\left\\{m=1\\right\\}",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 1)",
+          "description": "A*"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "astarBtnlbl0",
+        "latex": "(73,36)\\left\\{m=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "A*",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 1)",
+          "description": "A*"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "astarBtnlbl1",
+        "latex": "(73,36)\\left\\{m=1\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "A*",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 1)",
+          "description": "A*"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "dijkstraBtn",
+        "latex": "\\operatorname{polygon}((207,43),(206.391,46.061),(204.657,48.657),(202.061,50.391),(199,51),(113,51),(109.939,50.391),(107.343,48.657),(105.609,46.061),(105,43),(105,29),(105.609,25.939),(107.343,23.343),(109.939,21.609),(113,21),(199,21),(202.061,21.609),(204.657,23.343),(206.391,25.939),(207,29))",
+        "color": "#E8EEF1",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 0)",
+          "description": "Dijkstra"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "dijkstraBtnon",
+        "latex": "\\operatorname{polygon}((207,43),(206.391,46.061),(204.657,48.657),(202.061,50.391),(199,51),(113,51),(109.939,50.391),(107.343,48.657),(105.609,46.061),(105,43),(105,29),(105.609,25.939),(107.343,23.343),(109.939,21.609),(113,21),(199,21),(202.061,21.609),(204.657,23.343),(206.391,25.939),(207,29))\\left\\{m=0\\right\\}",
+        "color": "#FFFFFF",
+        "fill": true,
+        "fillOpacity": "1",
+        "lines": false,
+        "lineWidth": "1",
+        "lineOpacity": "1",
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 0)",
+          "description": "Dijkstra"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "dijkstraBtnlbl0",
+        "latex": "(156,36)\\left\\{m=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Dijkstra",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 0)",
+          "description": "Dijkstra"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "dijkstraBtnlbl1",
+        "latex": "(156,36)\\left\\{m=0\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Dijkstra",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "(Z,m\\to 0)",
+          "description": "Dijkstra"
+        },
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
         "id": "stepBtn",
-        "latex": "\\operatorname{polygon}((425,801),(428.3,808.7),(436,812),(502,812),(509.7,808.7),(513,801),(513,775),(509.7,767.3),(502,764),(436,764),(428.3,767.3),(425,775))",
-        "color": "#E9EFF6",
+        "latex": "\\operatorname{polygon}((286,44),(285.239,47.827),(283.071,51.071),(279.827,53.239),(276,54),(228,54),(224.173,53.239),(220.929,51.071),(218.761,47.827),(218,44),(218,28),(218.761,24.173),(220.929,20.929),(224.173,18.761),(228,18),(276,18),(279.827,18.761),(283.071,20.929),(285.239,24.173),(286,28))",
+        "color": "#E8EEF1",
         "fill": true,
         "fillOpacity": "1",
         "lines": false,
@@ -968,12 +2212,13 @@
       {
         "type": "expression",
         "id": "stepBtnlbl0",
-        "latex": "(469,788)",
-        "color": "#142F49",
+        "latex": "(252,36)",
+        "color": "#4A6377",
         "hidden": true,
         "showLabel": true,
         "label": "Step",
-        "labelSize": "1",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
         "suppressTextOutline": true,
         "clickableInfo": {
           "enabled": true,
@@ -985,8 +2230,8 @@
       {
         "type": "expression",
         "id": "resetBtn",
-        "latex": "\\operatorname{polygon}((522,801),(525.3,808.7),(533,812),(599,812),(606.7,808.7),(610,801),(610,775),(606.7,767.3),(599,764),(533,764),(525.3,767.3),(522,775))",
-        "color": "#E9EFF6",
+        "latex": "\\operatorname{polygon}((366,44),(365.239,47.827),(363.071,51.071),(359.827,53.239),(356,54),(304,54),(300.173,53.239),(296.929,51.071),(294.761,47.827),(294,44),(294,28),(294.761,24.173),(296.929,20.929),(300.173,18.761),(304,18),(356,18),(359.827,18.761),(363.071,20.929),(365.239,24.173),(366,28))",
+        "color": "#E8EEF1",
         "fill": true,
         "fillOpacity": "1",
         "lines": false,
@@ -1002,12 +2247,13 @@
       {
         "type": "expression",
         "id": "resetBtnlbl0",
-        "latex": "(566,788)",
-        "color": "#142F49",
+        "latex": "(330,36)",
+        "color": "#4A6377",
         "hidden": true,
         "showLabel": true,
         "label": "Reset",
-        "labelSize": "1",
+        "labelSize": "0.9w_{u}",
+        "labelOrientation": "default",
         "suppressTextOutline": true,
         "clickableInfo": {
           "enabled": true,
@@ -1018,320 +2264,313 @@
       },
       {
         "type": "expression",
-        "id": "modeBtn",
-        "latex": "\\operatorname{polygon}((622,801),(625.3,808.7),(633,812),(743,812),(750.7,808.7),(754,801),(754,775),(750.7,767.3),(743,764),(633,764),(625.3,767.3),(622,775))",
-        "color": "#E9EFF6",
-        "fill": true,
-        "fillOpacity": "1",
-        "lines": false,
-        "lineWidth": "1",
-        "lineOpacity": "1",
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,m\\to 1-m)",
-          "description": "Dijkstra"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "modeBtnlbl0",
-        "latex": "(688,788)\\left\\{m=0\\right\\}",
-        "color": "#142F49",
-        "hidden": true,
-        "showLabel": true,
-        "label": "Dijkstra",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,m\\to 1-m)",
-          "description": "Dijkstra"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "modeBtnlbl1",
-        "latex": "(688,788)\\left\\{m=1\\right\\}",
-        "color": "#142F49",
-        "hidden": true,
-        "showLabel": true,
-        "label": "A*",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,m\\to 1-m)",
-          "description": "A*"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "blockBtn",
-        "latex": "\\operatorname{polygon}((765,801),(768.3,808.7),(776,812),(926,812),(933.7,808.7),(937,801),(937,775),(933.7,767.3),(926,764),(776,764),(768.3,767.3),(765,775))",
-        "color": "#FBE8E2",
-        "fill": true,
-        "fillOpacity": "1",
-        "lines": false,
-        "lineWidth": "1",
-        "lineOpacity": "1",
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,b\\to \\left\\{b=0:5,0\\right\\})",
-          "description": "Block path"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "blockBtnlbl0",
-        "latex": "(851,788)\\left\\{b=0\\right\\}",
-        "color": "#AE3926",
-        "hidden": true,
-        "showLabel": true,
-        "label": "Block path",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,b\\to \\left\\{b=0:5,0\\right\\})",
-          "description": "Block path"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "blockBtnlbl1",
-        "latex": "(851,788)\\left\\{b>0\\right\\}",
-        "color": "#AE3926",
-        "hidden": true,
-        "showLabel": true,
-        "label": "Reopen path",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,b\\to \\left\\{b=0:5,0\\right\\})",
-          "description": "Reopen path"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
         "id": "status0",
-        "latex": "(135,86)\\left\\{p=0\\right\\}",
+        "latex": "(36,114)\\left\\{p=0\\right\\}\\left\\{a=1\\right\\}",
         "color": "#142F49",
         "hidden": true,
         "showLabel": true,
-        "label": "Ready",
-        "labelSize": "1.28",
+        "label": "Choose the end",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail0",
+        "latex": "(36,84)\\left\\{p=0\\right\\}\\left\\{a=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Click a pin on the map to place B",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "status1",
-        "latex": "(135,86)\\left\\{p=1\\right\\}",
-        "color": "#007F9B",
+        "latex": "(36,114)\\left\\{p=0\\right\\}\\left\\{a=0\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#142F49",
         "hidden": true,
         "showLabel": true,
-        "label": "Searching",
-        "labelSize": "1.28",
+        "label": "Ready",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail1",
+        "latex": "(36,84)\\left\\{p=0\\right\\}\\left\\{a=0\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Press Run, or click a pin to move A",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "status2",
-        "latex": "(135,86)\\left\\{p=2\\right\\}",
-        "color": "#1559F7",
+        "latex": "(36,114)\\left\\{p=0\\right\\}\\left\\{a=0\\right\\}\\left\\{b>0\\right\\}",
+        "color": "#C8321F",
         "hidden": true,
         "showLabel": true,
-        "label": "Tracing route",
-        "labelSize": "1.28",
+        "label": "Path closed",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail2",
+        "latex": "(36,84)\\left\\{p=0\\right\\}\\left\\{a=0\\right\\}\\left\\{b>0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Press Reroute to find a way around it",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "status3",
-        "latex": "(135,86)\\left\\{p=3\\right\\}",
-        "color": "#1559F7",
+        "latex": "(36,114)\\left\\{p=1\\right\\}\\left\\{r=1\\right\\}",
+        "color": "#142F49",
         "hidden": true,
         "showLabel": true,
-        "label": "Route found",
-        "labelSize": "1.28",
+        "label": "Searching",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail3",
+        "latex": "(36,84)\\left\\{p=1\\right\\}\\left\\{r=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "${c} junctions explored",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "status4",
-        "latex": "(135,86)\\left\\{p=4\\right\\}",
-        "color": "#E04335",
+        "latex": "(36,114)\\left\\{p=1\\right\\}\\left\\{r=0\\right\\}",
+        "color": "#142F49",
         "hidden": true,
         "showLabel": true,
-        "label": "No route",
-        "labelSize": "1.28",
+        "label": "Paused",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail4",
+        "latex": "(36,84)\\left\\{p=1\\right\\}\\left\\{r=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "${c} junctions explored, ${k} steps",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "status5",
-        "latex": "(135,86)\\left\\{p=5\\right\\}",
-        "color": "#E04335",
+        "latex": "(36,114)\\left\\{p=2\\right\\}",
+        "color": "#142F49",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Tracing the route",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail5",
+        "latex": "(36,84)\\left\\{p=2\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Following the shortest path back to A",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "status6",
+        "latex": "(36,114)\\left\\{p=4\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "No route",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail6",
+        "latex": "(36,84)\\left\\{p=4\\right\\}\\left\\{b=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "These two places are not connected",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "status7",
+        "latex": "(36,114)\\left\\{p=4\\right\\}\\left\\{b>0\\right\\}",
+        "color": "#C8321F",
+        "hidden": true,
+        "showLabel": true,
+        "label": "No route",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail7",
+        "latex": "(36,84)\\left\\{p=4\\right\\}\\left\\{b>0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "The closure cuts off every way through",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "status8",
+        "latex": "(36,114)\\left\\{p=5\\right\\}",
+        "color": "#C8321F",
         "hidden": true,
         "showLabel": true,
         "label": "Check inputs",
-        "labelSize": "1.28",
+        "labelSize": "1.5w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "detail8",
+        "latex": "(36,84)\\left\\{p=5\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Use whole numbers inside each slider range",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "dist",
-        "latex": "(390,86)\\left\\{p=3\\right\\}",
-        "color": "#142F49",
-        "hidden": true,
-        "showLabel": true,
-        "label": "${l_d} m    ·    ${l_m} min",
-        "labelSize": "1.26",
-        "suppressTextOutline": true,
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "count",
-        "latex": "(390,86)\\left\\{0<p<3\\right\\}",
-        "color": "#446079",
-        "hidden": true,
-        "showLabel": true,
-        "label": "${c} explored    ·    ${k} steps",
-        "labelSize": "1.03",
-        "suppressTextOutline": true,
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "tip",
-        "latex": "(390,86)\\left\\{p=0\\right\\}",
-        "color": "#446079",
-        "hidden": true,
-        "showLabel": true,
-        "label": "Select two pins or run preset",
-        "labelSize": "0.95",
-        "suppressTextOutline": true,
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "pickback",
-        "latex": "\\operatorname{polygon}((576,95),(579.3,102.7),(587,106),(769,106),(776.7,102.7),(780,95),(780,75),(776.7,67.3),(769,64),(587,64),(579.3,67.3),(576,75))",
-        "color": "#F0F5F8",
-        "fill": true,
-        "fillOpacity": "1",
-        "lines": false,
-        "lineWidth": "1",
-        "lineOpacity": "1",
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "a\\to 1-a",
-          "description": "Toggle origin or destination"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "swapback",
-        "latex": "\\operatorname{polygon}((796,95),(799.3,102.7),(807,106),(927,106),(934.7,102.7),(938,95),(938,75),(934.7,67.3),(927,64),(807,64),(799.3,67.3),(796,75))",
-        "color": "#E9EFF6",
-        "fill": true,
-        "fillOpacity": "1",
-        "lines": false,
-        "lineWidth": "1",
-        "lineOpacity": "1",
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,s\\to g,g\\to s,a\\to 0)",
-          "description": "Swap start and destination"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "pickOrigin",
-        "latex": "(678,85)\\left\\{a=0\\right\\}",
-        "color": "#00855D",
-        "hidden": true,
-        "showLabel": true,
-        "label": "●  Pick origin",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "a\\to 1",
-          "description": "●  Pick origin"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "pickGoal",
-        "latex": "(678,85)\\left\\{a=1\\right\\}",
-        "color": "#E04335",
-        "hidden": true,
-        "showLabel": true,
-        "label": "●  Pick destination",
-        "labelSize": "1",
-        "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "a\\to 0",
-          "description": "●  Pick destination"
-        },
-        "folderId": "controls"
-      },
-      {
-        "type": "expression",
-        "id": "swap",
-        "latex": "(867,85)",
+        "latex": "(36,114)\\left\\{p=3\\right\\}",
         "color": "#1559F7",
         "hidden": true,
         "showLabel": true,
-        "label": "⇄  Swap",
-        "labelSize": "1",
+        "label": "${l_d} m  ·  ${l_m} min",
+        "labelSize": "1.6w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
-        "clickableInfo": {
-          "enabled": true,
-          "latex": "(Z,s\\to g,g\\to s,a\\to 0)",
-          "description": "⇄  Swap"
-        },
         "folderId": "controls"
       },
       {
         "type": "expression",
-        "id": "maplegend",
-        "latex": "(233,40)",
-        "color": "#446079",
+        "id": "result0",
+        "latex": "(36,84)\\left\\{p=3\\right\\}\\left\\{b=0\\right\\}\\left\\{s=g\\right\\}",
+        "color": "#4A6377",
         "hidden": true,
         "showLabel": true,
-        "label": "Blue route    /    Teal explored    /    Walk speed 1.3 m/s",
-        "labelSize": "0.75",
+        "label": "A and B are the same place",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "result1",
+        "latex": "(36,84)\\left\\{p=3\\right\\}\\left\\{b=0\\right\\}\\left\\{n_{x}=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Shortest walk. Now block a path on it.",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "result2",
+        "latex": "(36,84)\\left\\{p=3\\right\\}\\left\\{b>0\\right\\}\\left\\{o=1\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "${o_d} m longer than the open route",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
+        "suppressTextOutline": true,
+        "folderId": "controls"
+      },
+      {
+        "type": "expression",
+        "id": "result3",
+        "latex": "(36,84)\\left\\{p=3\\right\\}\\left\\{b>0\\right\\}\\left\\{o=0\\right\\}",
+        "color": "#4A6377",
+        "hidden": true,
+        "showLabel": true,
+        "label": "Shortest walk with one path closed",
+        "labelSize": "0.92w_{u}",
+        "labelOrientation": "right",
         "suppressTextOutline": true,
         "folderId": "controls"
       },
       {
         "type": "expression",
         "id": "credit",
-        "latex": "(740,40)",
-        "color": "#446079",
+        "latex": "(940,36)",
+        "color": "#4A6377",
         "hidden": true,
         "showLabel": true,
         "label": "Synthetic demonstration network",
-        "labelSize": "0.75",
+        "labelSize": "0.75w_{u}",
+        "labelOrientation": "left",
         "suppressTextOutline": true,
         "folderId": "controls"
       }

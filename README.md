@@ -1,19 +1,21 @@
 # DesMaps · Waterloo campus walks
 
-**Run `npm start` and click Run in the calculator.** The preset goes from Student Life Centre to Dana Porter Library. Click **Block path** and **Run** again. A red closure near QNC changes the blue route from **479 m · 6.1 min** to **529 m · 6.8 min**.
+**[Open DesMaps in Desmos](https://www.desmos.com/calculator/4jzkzljn1f) and click Run.** To load the local copy instead, run `npm start`. The preset goes from Student Life Centre to Dana Porter Library. Click **Block path**, then **Reroute**. A red closure near QNC changes the blue route from **479 m · 6.1 min** to **529 m · 6.8 min**.
 
-[Watch the actual 26-second demo](docs/desmaps.mp4) · [Open the portable state](dist/graph-state.json) · [Import instructions](dist/IMPORT.md) · [Native test evidence](docs/native-results.json)
+[Watch the actual 31-second demo](docs/desmaps.mp4) · [Open the portable state](dist/graph-state.json) · [Import instructions](dist/IMPORT.md) · [Native test evidence](docs/native-results.json)
 
 ![The Desmos calculator showing the blue SLC to LIB route](docs/route.png)
 
 ## Open and explore
 
 1. On this Mac, double-click [DesMaps.command](DesMaps.command) or run `npm start` in this folder. The dependencies are installed here. In a fresh checkout install Node.js 20+, run `npm ci` and use installed Chrome or run `npx playwright install chromium`. The calculator site needs internet access. The launcher uses a temporary profile.
-2. Click a pin for the green origin and another for the red destination. **Pick origin / Pick destination** changes which pin to set next. **Swap** exchanges the endpoints. Open **Places** for full names and node IDs.
-3. Press **Run**. Teal dots mark explored vertices and gold marks the next vertex. Blue segments appear as the calculator follows the chosen path backward. Pause and click **Step** to advance once. From Ready, the first Step initializes the search. **Reset** clears search progress and retains the endpoints, mode and closure.
-4. Click **A\*** to switch to **Dijkstra**, or click **Block path** to close physical path 51 in both directions. Press Run after changing inputs. The **Inputs** folder contains integer sliders for the start (s), goal (g), closure (b, zero for open) and mode (m, one for A*). The preset closure affects only routes that use this path.
+2. Click a pin for A, the green start, and another for B, the purple end. The trip bar at the top names both and highlights the one the next pin will set. Click **Start** or **End** to choose. **⇄** swaps them. Open **Places** for full names and node IDs.
+3. Press **Run**. Pale blue dots mark explored vertices and gold marks the next vertex. Blue segments appear as the calculator follows the chosen path backward. Pause and click **Step** to advance once. From Ready, the first Step initializes the search. **Reset** clears search progress and retains the endpoints, mode and closure.
+4. When a route is found, click **Block path**, or the **Block here** marker on the map, to close one path on it in both directions. The old route stays as a thin line. Press **Reroute** to see the detour and the extra distance. **Reopen path** undoes it.
+5. The graph closes path 51 when the route uses it. Otherwise it takes the middle path on the route that has a way around. Before a route is found, **Block path** does nothing.
+6. Choose **A\*** or **Dijkstra**, then press Run. The **Inputs** folder contains integer sliders for the start (s), goal (g), closure (b, zero for open) and mode (m, one for A*).
 
-Use the arrows beside G, S and Z in the expression list as alternative controls. Leave the native ticker playing. Grant playback if your browser pauses animations. Controls and labels live on the graph paper and move when panning. The layout was tested at 1500 × 940 with the sidebar open. Use browser zoom or a larger window if labels overlap. Reopen the state to restore the framing.
+Use the arrows beside G, S and Z in the expression list as alternative controls. Leave the native ticker playing. Grant playback if your browser pauses animations. Controls and labels live on the graph paper and move when panning. The layout was tested at 1280 × 800 and 1500 × 940 with the sidebar open. Text and pins scale with the window. Reopen the state to restore the framing.
 
 ## What runs where
 
@@ -30,14 +32,15 @@ npm run build
 npm test
 ```
 
-The build uses the bundled cache and creates the graph states, expression manifest and [checksums](dist/SHA256SUMS). The test command runs the offline reference checks, network reduction check, native syntax probe and browser suite. Allow about 90 seconds on the tested Mac. To recheck the saved observations offline, run `python3 -m tests.verify_native`. To regenerate the recording with FFmpeg and libx264 installed, run `npm run record`.
+The build uses the bundled cache and creates the graph states, expression manifest and [checksums](dist/SHA256SUMS). The test command runs the offline reference checks, network reduction check, native syntax probe and browser suite. Allow about 100 seconds on the tested Mac. To recheck the saved observations offline, run `python3 -m tests.verify_native`. To regenerate the recording with FFmpeg and libx264 installed, run `npm run record`.
 
 | Evidence | Observed result |
 | --- | --- |
-| [Reference tests](tests/test_reference.py) | 7 tests passed, including 550 synthetic and 48 campus comparisons against Bellman–Ford |
+| [Reference tests](tests/test_reference.py) | 8 tests passed, including 550 synthetic and 48 campus comparisons against Bellman–Ford |
 | [Geometry reduction](scripts/network_check.py) | All 132 ordered distinct entrance pairs preserved within 2.73 × 10⁻⁹ m |
 | [Native probe](docs/native-probe.md) | Round-trip, index, list replacement, simultaneous actions, clickable point and conditional ticker passed |
-| [Native browser suite](docs/test-log.txt) | 151 campus expressions accepted. 40 route checks passed across four graphs, including 29 campus queries |
+| [Native browser suite](docs/test-log.txt) | 259 campus expressions accepted. 42 route checks passed across four graphs, including 31 campus queries |
+| [Layout check](tests/layout.mjs) | Drawn control shapes stay on the paper and clear of the calculator buttons at both sizes |
 
 [Performance and limitations](docs/performance.md) separate browser timings from reference tests. [Demo script](docs/demo.md) includes fixture commands and key clicks. [Status](STATUS.md) records browser compatibility observations.
 
@@ -45,4 +48,4 @@ The build uses the bundled cache and creates the graph states, expression manife
 
 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). The [data notes](docs/data.md) document the cached extract, transformation, exclusions and verified entrances. The [MIT license](LICENSE) applies to original code. Desmos and third-party materials remain under their respective terms.
 
-This is a technical demonstration for a clipped campus core. Distances follow the included paths and times assume 1.3 m/s. It cannot check construction, access, stairs, safety or live conditions. The closure is simulated. No account was used to publish a graph.
+This is a technical demonstration for a clipped campus core. Distances follow the included paths and times assume 1.3 m/s. It cannot check construction, access, stairs, safety or live conditions. The closure is simulated.

@@ -8,6 +8,7 @@ from itertools import product
 
 from reference.fixtures import DATA, fixture
 from reference.oracle import shortest, validate_path
+from runtime.compiler import detours
 
 
 def read_graph(name):
@@ -128,6 +129,22 @@ class OracleTests(unittest.TestCase):
                 route = self.check_route(graph, s, t, 0)
                 self.assertTrue(route, "expected a connected network")
                 self.check_route(graph, s, t, physical[route[len(route) // 2]])
+
+    def test_block_offers_a_path_with_a_way_around(self):
+        # Mirrors the calculator rule: preset 51 if used, else the middle path with a detour.
+        graph = read_graph("network")
+        flags = detours(graph["edges"])
+        pins = [x["node"] for x in graph["landmarks"]]
+        for s, t in product(pins, pins):
+            if s == t:
+                continue
+            _, route = shortest(graph, s, t)
+            used = [graph["edges"][i - 1]["physical_id"] for i in route]
+            open_paths = [i for i in used if flags[i - 1]]
+            with self.subTest(s=s, t=t):
+                self.assertTrue(open_paths)
+                block = 51 if 51 in used else open_paths[(len(open_paths) + 1) // 2 - 1]
+                self.assertLess(shortest(graph, s, t, block)[0], math.inf)
 
 
 if __name__ == "__main__":

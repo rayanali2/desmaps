@@ -1,6 +1,7 @@
 """Emit a standalone Desmos calculator state. No shortest path code runs here."""
 
 import math
+import re
 
 
 def num(x):
@@ -63,6 +64,26 @@ class Graph:
         )
 
 
+def detours(edges):
+    """One flag per physical path. 1 means its ends stay connected when it closes."""
+    paths, out = {}, {}
+    for edge in edges:
+        paths.setdefault(edge["physical_id"], []).append(edge)
+        out.setdefault(edge["u"], []).append(edge)
+
+    def connected(edge):
+        seen, stack = {edge["u"]}, [edge["u"]]
+        while stack:
+            for e in out.get(stack.pop(), []):
+                if e["physical_id"] != edge["physical_id"] and e["v"] not in seen:
+                    seen.add(e["v"])
+                    stack.append(e["v"])
+        return edge["v"] in seen
+
+    assert sorted(paths) == list(range(1, len(paths) + 1)), "physical path IDs must be contiguous"
+    return [int(all(map(connected, paths[i]))) for i in sorted(paths)]
+
+
 def compile_graph(data, mode=0, block=5, context=None):
     nodes, edges = data["nodes"], data["edges"]
     n, e = len(nodes), len(edges)
@@ -97,13 +118,14 @@ def compile_graph(data, mode=0, block=5, context=None):
     )
     g.note(
         "help",
-        "Click a start pin and an end pin, then Run. Try Block path and Run again. Leave the ticker playing for automatic search.",
+        "1   Click a pin for A, then a pin for B.\n"
+        "2   Press Run.\n"
+        "3   Press Block path, then Reroute.",
     )
-    g.note("legend", "G   Run / pause       S   Step       Z   Reset")
+    g.note("legend", "The same controls as actions: run or pause, step, reset.")
     ex("play", "G", "#1559F7")
-    ex("single", "S", "#007F9B")
+    ex("single", "S", "#446079")
     ex("clear", r"Z,a\to 0", "#446079")
-    g.note("key", "Green starts the walk. Red ends it. Gold marks the next node.")
     if not data["metadata"]["synthetic"]:
         g.note(
             "creditnote", "© OpenStreetMap contributors\nhttps://www.openstreetmap.org/copyright"
@@ -154,8 +176,11 @@ def compile_graph(data, mode=0, block=5, context=None):
         C=vec([0] * n),
         Q="[0]",
         H=vec([0] * limit),
+        o_p=0,
+        o_l=0,
+        o_h=vec([0] * limit),
     ).items():
-        ex(key, key.replace("_0", "_{0}") + "=" + str(val))
+        ex(key, re.sub("_(.)", r"_{\1}", key) + "=" + str(val))
     g.folder("search", "Search   /   choose minimum · relax outgoing paths")
     ex("n", "n=" + str(n))
     ex("f", "f=10^{12}")
@@ -248,6 +273,44 @@ def compile_graph(data, mode=0, block=5, context=None):
     ex("minutes", r"l_{m}=\operatorname{round}(l/78,1)")
     ex("rounded", r"l_{d}=\operatorname{round}(l)")
     ex("expanded", r"c=\operatorname{total}(C)")
+    g.folder("closure_choice", "Closure   /   which path Block closes · open route to compare")
+    ex("onroute", "c_{p}=B[Q[Q>0]]")
+    ex("detourable", "N=" + vec(detours(edges)))
+    ex("closable", "c_{q}=c_{p}[N[c_{p}]=1]")
+
+    def middle(name):
+        length = r"\operatorname{length}(" + name + ")"
+        return length + ">0:" + name + r"[\operatorname{ceil}(" + length + "/2)]"
+
+    ex(
+        "target",
+        "q="
+        + cases(
+            "p=3:" + cases(f"H[{block}]=1:{block}", middle("c_{q}"), middle("c_{p}"), str(block)),
+            str(block),
+        ),
+    )
+    # 1 when the closure button is the useful next step. Otherwise it only reopens.
+    ex(
+        "nextstep",
+        "n_{x}="
+        + cases("p=3:" + cases("b>0:0", "s=g:0", "1"), "p=4:" + cases("b>0:1", "0"), "0"),
+    )
+    ex(
+        "toggleclosure",
+        r"M=\left\{n_{x}+b>0:(Z,"
+        + update(
+            b=cases("b=0:q", "0"),
+            **{
+                "o_{p}": cases("p=3:" + cases("b=0:1000s+g", "o_{p}"), "o_{p}"),
+                "o_{l}": cases("p=3:" + cases("b=0:l", "o_{l}"), "o_{l}"),
+                "o_{h}": cases("p=3:" + cases("b=0:H", "o_{h}"), "o_{h}"),
+            },
+        )
+        + r")\right\}",
+    )
+    ex("compare", "o=" + cases("b>0:" + cases("o_{p}=1000s+g:1", "0"), "0"))
+    ex("extra", r"o_{d}=\operatorname{round}(l)-\operatorname{round}(o_{l})")
     g.folder("network", "Network   /   coordinates · directed edges · adjacency")
     for key, field in [("X", "x"), ("Y", "y")]:
         ex(key, key + "=" + vec(i[field] for i in nodes))

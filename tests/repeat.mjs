@@ -1,8 +1,10 @@
 // Optional soak test. Load via the standalone picker and use only visible controls.
 import { openCalculator, clickMath } from '../demo/browser.mjs'
+import { control } from './controls.mjs'
 import { readFileSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const { page, browser } = await openCalculator(!process.argv.includes('--headed'))
+const graph = JSON.parse(readFileSync('dist/graph-state.json'))
 try {
   console.log("Browser", browser.version())
   const chooser = page.waitForEvent('filechooser')
@@ -15,9 +17,9 @@ try {
   await wait(0)
   await page.waitForTimeout(300)
   for (let i = 0; i < 20; i++) {
-    if (i) await clickMath(page, 851, 788)
+    if (i) await clickMath(page, ...control(graph, 'blockBtnlbl0'))
     await wait(0)
-    await clickMath(page, 360, 788)
+    await clickMath(page, ...control(graph, 'goBtnlbl0'))
     await wait(3)
     const d = await page.evaluate(() => Calc.expressionAnalysis.distance.evaluation.value)
     assert.equal(Math.round(d), i % 2 ? 529 : 479)
