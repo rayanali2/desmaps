@@ -20,6 +20,10 @@ The [Actions guide](https://help.desmos.com/hc/en-us/articles/4407725009165-Acti
 
 The application uses the same conditional mechanism. A terminal transition sets run flag r to zero. The ticker remains armed so Run works again. Its condition prevents further transitions. Manual clicks work while paused. The app also uses clickable filled polygons, a parametric list for paths and centered point labels via `hidden:true, showLabel:true`. `\operatorname{width}` and `\operatorname{height}` return the paper size in pixels and drive label, point and stroke sizes. They worked in Chrome 159 on 28 December 2026 and are not in the linked function list. The layout check compares them with the reported paper size. The integration suite clicks map coordinates and checks the resulting calculator values.
 
+## Viewport lock
+
+`graph.userLockedViewport: true` is the serialized form of Graph Settings → More Options → Lock Viewport. It survived `setState`, `getState` and a save to the public graph. While set, wheel, Control + wheel and drag input left the bounds unchanged, the zoom and home buttons disappeared, and clicks, the ticker and window resizing still worked. The key was observed in Chrome 159 on 28 December 2026 and is not a documented format. The layout check covers it.
+
 ## Compatibility boundary
 
 The [API documentation](https://www.desmos.com/api/v1.13/docs/index.html) specifies an API key for embeds. The [changelog](https://www.desmos.com/api/changelog) listed 1.12 as stable and 1.13 as pending stabilization at review. This project uses the actual calculator site. It neither self-hosts Desmos nor needs an embedding key. The site exposed a Calc object with the documented state methods and expression analysis. The presence of that global and the JSON serialization format are observations, not a stable interface guarantee. The site returned version 11 with backmigration metadata. The compiler supplies version 11, viewport, expressions and ticker. All emitted expression IDs must survive import and have error-free analysis in the tested site. Re-run the browser suite after calculator updates.

@@ -15,7 +15,7 @@
 5. The graph closes path 51 when the route uses it. Otherwise it takes the middle path on the route that has a way around. Before a route is found, **Block path** does nothing.
 6. Choose **A\*** or **Dijkstra**, then press Run. The **Inputs** folder contains integer sliders for the start (s), goal (g), closure (b, zero for open) and mode (m, one for A*).
 
-Use the arrows beside G, S and Z in the expression list as alternative controls. Leave the native ticker playing. Grant playback if your browser pauses animations. Controls and labels live on the graph paper and move when panning. The layout was tested at 1280 × 800 and 1500 × 940 with the sidebar open. Text and pins scale with the window. Reopen the state to restore the framing.
+Use the arrows beside G, S and Z in the expression list as alternative controls. Leave the native ticker playing. Grant playback if your browser pauses animations. The viewport is locked, so scrolling, pinching and dragging leave the map in place. The layout was tested at 1280 × 800 and 1500 × 940 with the sidebar open. Text and pins scale with the window. Keep the sidebar open. Hiding it crops the top and bottom of the sheet, and showing it again restores them. To zoom on purpose, open Graph Settings (the wrench), then More Options, and clear **Lock Viewport**.
 
 ## What runs where
 
@@ -40,7 +40,7 @@ The build uses the bundled cache and creates the graph states, expression manife
 | [Geometry reduction](scripts/network_check.py) | All 132 ordered distinct entrance pairs preserved within 2.73 × 10⁻⁹ m |
 | [Native probe](docs/native-probe.md) | Round-trip, index, list replacement, simultaneous actions, clickable point and conditional ticker passed |
 | [Native browser suite](docs/test-log.txt) | 260 campus expressions accepted. 42 route checks passed across four graphs, including 31 campus queries |
-| [Layout check](tests/layout.mjs) | Drawn control shapes stay on the paper and clear of the calculator buttons at both sizes |
+| [Layout check](tests/layout.mjs) | Drawn control shapes stay on the paper and clear of the calculator buttons at both sizes. Wheel, pinch and drag input leaves them in place |
 
 [Performance and limitations](docs/performance.md) separate browser timings from reference tests. [Demo script](docs/demo.md) includes fixture commands and key clicks. [Status](STATUS.md) records browser compatibility observations.
 

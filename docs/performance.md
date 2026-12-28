@@ -10,23 +10,23 @@ The 31 campus runs cover 27 distinct ordered endpoint pairs. These times include
 
 | Campus sample | Runs | Median | Slowest |
 | --- | ---: | ---: | ---: |
-| All | 31 | 1.700 s | 3.087 s |
-| A* | 16 | 1.116 s | 1.874 s |
-| Dijkstra | 15 | 2.785 s | 3.087 s |
+| All | 31 | 1.701 s | 3.084 s |
+| A* | 16 | 1.091 s | 1.935 s |
+| Dijkstra | 15 | 2.733 s | 3.084 s |
 
-The samples differ by query and include a self-query and a disconnected case. Use the matching first and third rows below to compare the algorithms on the same trip. Measurements are from an Apple Silicon Mac running headless Chrome 159.0.8154.113 at 1500 × 940, Node 26.13.1, Playwright 1.66.0 and Python 3.13.9. Timing on other hardware can differ.
+The samples differ by query and include a self-query and a disconnected case. Use the matching first and third rows below to compare the algorithms on the same trip. Measurements are from an Apple Silicon Mac running headless Chrome 159.0.8154.113 at 1500 × 940, Node 26.13.1, Playwright 1.66.0 and Python 3.13.9. Timing on other hardware can differ. The other test parts ran beside the start of this suite.
 
 | SLC → LIB | Distance | Expanded | Ticks | Elapsed |
 | --- | ---: | ---: | ---: | ---: |
-| A* | 478.9331564 m | 74 | 101 | 1.783 s |
-| A* with physical path 51 blocked | 528.634196047 m | 78 | 107 | 1.874 s |
+| A* | 478.9331564 m | 74 | 101 | 1.849 s |
+| A* with physical path 51 blocked | 528.634196047 m | 78 | 107 | 1.935 s |
 | Dijkstra | 478.9331564 m | 128 | 155 | 2.717 s |
 
 [Searching](search.png) · [Original](route.png) · [Closed](blocked.png) · [Rerouted](detour.png) · [Five-node baseline](fixture.png) · [Blocked fixture](fixture-blocked.png) · [Unreachable](unreachable.png)
 
 A second trip, MC → SCH, never uses path 51. Its closure was picked by the graph and clicked on the map. The walk went from 519 m to 541 m.
 
-[The layout check](../tests/layout.mjs) measures the drawn control shapes at 1280 × 800 and 1500 × 940. Each must sit on the paper, clear of the calculator's zoom buttons. Frames at 1280 × 800: [ready](ready-1280.png) · [choosing the end](choose-end-1280.png) · [route](route-1280.png) · [closed](blocked-1280.png) · [rerouted](detour-1280.png). Label overlap was reviewed by eye.
+[The layout check](../tests/layout.mjs) measures the drawn control shapes at 1280 × 800 and 1500 × 940. Each must sit on the paper, clear of the calculator's own buttons. It then sends real wheel, Control + wheel and drag input. The locked sheet must not move, an unlocked copy must, and a resized window must refit the sheet. Frames at 1280 × 800: [ready](ready-1280.png) · [choosing the end](choose-end-1280.png) · [route](route-1280.png) · [closed](blocked-1280.png) · [rerouted](detour-1280.png). Label overlap was reviewed by eye.
 
 The five-node graph returned 7 m on 1 → 2 → 3 → 4 → 5, then 9 m on 1 → 2 → 4 → 5 with physical path 5 closed. A self-query returned zero with an empty path. The isolated node and reverse one-way queries terminated without a route. The suite also verified a first relaxation by hand-set expected lists, a numeric input change after success, invalid start rejection, clickable pins, swap, pause, manual step, mid-search reset and terminal no-ops.
 

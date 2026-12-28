@@ -10,7 +10,8 @@
     },
     "showGrid": false,
     "showXAxis": false,
-    "showYAxis": false
+    "showYAxis": false,
+    "userLockedViewport": true
   },
   "expressions": {
     "list": [

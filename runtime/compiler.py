@@ -52,6 +52,8 @@ class Graph:
                 showGrid=False,
                 showXAxis=False,
                 showYAxis=False,
+                # Native Lock Viewport setting. Scrolling and dragging must not move the sheet.
+                userLockedViewport=True,
             ),
             expressions=dict(
                 list=self.rows,

@@ -1,5 +1,5 @@
 
-> test
+> test, parts run at the same time on 28 December 2026 and joined here in npm test order
 > python3 -m unittest discover -v && python3 -m scripts.network_check && node tests/probe.mjs && node tests/layout.mjs && node tests/native.mjs
 
 test_all_fixture_pairs_each_single_closure (tests.test_reference.OracleTests.test_all_fixture_pairs_each_single_closure) ... ok
@@ -12,12 +12,12 @@ test_network_sample_with_closures (tests.test_reference.OracleTests.test_network
 test_rejects_bad_native_paths (tests.test_reference.OracleTests.test_rejects_bad_native_paths) ... ok
 
 ----------------------------------------------------------------------
-Ran 8 tests in 0.062s
+Ran 8 tests in 0.076s
 
 OK
 132 ordered landmark pairs verified against unpruned paths. Maximum absolute difference 2.73e-09 m.
 Native round-trip, lists, simultaneous actions, clickable point, ticker PASS {
-  timestamp: '2026-12-28T06:35:37.700Z',
+  timestamp: '2026-12-28T07:08:23.805Z',
   browser: '159.0.8154.113',
   first: {
     p0: 1,
@@ -66,59 +66,62 @@ Native round-trip, lists, simultaneous actions, clickable point, ticker PASS {
   }
 }
 1500 × 940 17 control shapes framed
+1500 × 940 wheel, pinch and drag ignored, unlocked copy moved
 1280 × 800 17 control shapes framed
+1280 × 800 wheel, pinch and drag ignored, unlocked copy moved
+locked sheet refits when the window is resized
 1280 × 800 trip, closure and reroute captured
 fixture 203 native expressions accepted
-fixture 1 → 5 block 0 Dijkstra 7 m 233 ms 9 ticks
-fixture 1 → 5 block 5 Dijkstra 9 m 234 ms 8 ticks
-fixture 3 → 3 block 0 Dijkstra 0 m 48 ms 0 ticks
-fixture 5 → 1 block 0 A* 7 m 249 ms 9 ticks
-fixture 1 → 5 block 0 Dijkstra 7 m 231 ms 9 ticks
+fixture 1 → 5 block 0 Dijkstra 7 m 263 ms 9 ticks
+fixture 1 → 5 block 5 Dijkstra 9 m 216 ms 8 ticks
+fixture 3 → 3 block 0 Dijkstra 0 m 49 ms 0 ticks
+fixture 5 → 1 block 0 A* 7 m 232 ms 9 ticks
+fixture 1 → 5 block 0 Dijkstra 7 m 232 ms 9 ticks
 isolated 203 native expressions accepted
-isolated 1 → 5 block 0 Dijkstra null m 159 ms 5 ticks
-isolated 5 → 1 block 0 A* null m 117 ms 2 ticks
+isolated 1 → 5 block 0 Dijkstra null m 158 ms 5 ticks
+isolated 5 → 1 block 0 A* null m 115 ms 2 ticks
 directed 203 native expressions accepted
-directed 1 → 5 block 0 Dijkstra 5 m 211 ms 8 ticks
-directed 1 → 5 block 2 Dijkstra 5 m 214 ms 8 ticks
-directed 1 → 5 block 5 Dijkstra 5 m 217 ms 8 ticks
-directed 5 → 1 block 0 Dijkstra null m 108 ms 2 ticks
+directed 1 → 5 block 0 Dijkstra 5 m 215 ms 8 ticks
+directed 1 → 5 block 2 Dijkstra 5 m 216 ms 8 ticks
+directed 1 → 5 block 5 Dijkstra 5 m 216 ms 8 ticks
+directed 5 → 1 block 0 Dijkstra null m 116 ms 2 ticks
 network 260 native expressions accepted
-network 43 → 93 block 0 A* 478.9331564 m 1783 ms 101 ticks
-network 43 → 93 block 51 A* 528.634196047 m 1874 ms 107 ticks
+network 43 → 93 block 0 A* 478.9331564 m 1849 ms 101 ticks
+network 43 → 93 block 51 A* 528.634196047 m 1935 ms 107 ticks
 network 43 → 93 block 0 Dijkstra 478.9331564 m 2717 ms 155 ticks
-network 99 → 5 block 0 Dijkstra 518.924108796 m 2955 ms 172 ticks
-network 99 → 5 block 155 Dijkstra 541.184963934 m 2944 ms 171 ticks
+network 99 → 5 block 0 Dijkstra 518.924108796 m 2947 ms 172 ticks
+network 99 → 5 block 155 Dijkstra 541.184963934 m 2931 ms 171 ticks
 network 260 native expressions accepted
-network 43 → 93 block 39 A* null m 116 ms 2 ticks
-network 43 → 43 block 0 A* 0 m 47 ms 0 ticks
-network 43 → 45 block 0 Dijkstra 296.144207437 m 1684 ms 96 ticks
-network 93 → 43 block 0 A* 478.9331564 m 1593 ms 90 ticks
-network 11 → 5 block 0 Dijkstra 698.059802355 m 3087 ms 180 ticks
-network 131 → 23 block 0 A* 472.897377109 m 1433 ms 81 ticks
-network 24 → 42 block 0 Dijkstra 513.98036099 m 2785 ms 159 ticks
+network 43 → 93 block 39 A* null m 115 ms 2 ticks
+network 43 → 43 block 0 A* 0 m 49 ms 0 ticks
+network 43 → 45 block 0 Dijkstra 296.144207437 m 1683 ms 96 ticks
+network 93 → 43 block 0 A* 478.9331564 m 1601 ms 90 ticks
+network 11 → 5 block 0 Dijkstra 698.059802355 m 3084 ms 180 ticks
+network 131 → 23 block 0 A* 472.897377109 m 1501 ms 81 ticks
+network 24 → 42 block 0 Dijkstra 513.98036099 m 2733 ms 159 ticks
 network 260 native expressions accepted
-network 99 → 86 block 0 A* 425.164835056 m 1065 ms 58 ticks
-network 45 → 5 block 0 Dijkstra 609.270703485 m 3083 ms 174 ticks
-network 5 → 94 block 0 A* 415.093740257 m 1167 ms 63 ticks
-network 23 → 11 block 0 Dijkstra 527.810383718 m 2799 ms 162 ticks
-network 86 → 43 block 0 A* 458.555701256 m 1515 ms 86 ticks
-network 42 → 99 block 0 Dijkstra 384.422087179 m 1483 ms 84 ticks
-network 94 → 24 block 0 A* 198.13465182 m 483 ms 24 ticks
+network 99 → 86 block 0 A* 425.164835056 m 1049 ms 58 ticks
+network 45 → 5 block 0 Dijkstra 609.270703485 m 2983 ms 174 ticks
+network 5 → 94 block 0 A* 415.093740257 m 1133 ms 63 ticks
+network 23 → 11 block 0 Dijkstra 527.810383718 m 2783 ms 162 ticks
+network 86 → 43 block 0 A* 458.555701256 m 1517 ms 86 ticks
+network 42 → 99 block 0 Dijkstra 384.422087179 m 1500 ms 84 ticks
+network 94 → 24 block 0 A* 198.13465182 m 482 ms 24 ticks
 network 260 native expressions accepted
-network 43 → 11 block 52 Dijkstra 293.21977173 m 1614 ms 91 ticks
-network 45 → 43 block 15 A* 335.339071828 m 835 ms 45 ticks
-network 93 → 24 block 0 Dijkstra 467.462153312 m 2034 ms 116 ticks
-network 11 → 86 block 0 A* 604.300528615 m 1700 ms 97 ticks
-network 24 → 5 block 0 Dijkstra 540.843971908 m 2849 ms 166 ticks
-network 131 → 45 block 0 A* 386.976028187 m 969 ms 52 ticks
-network 5 → 43 block 0 Dijkstra 552.314974996 m 2301 ms 133 ticks
+network 43 → 11 block 52 Dijkstra 293.21977173 m 1598 ms 91 ticks
+network 45 → 43 block 15 A* 335.339071828 m 832 ms 45 ticks
+network 93 → 24 block 0 Dijkstra 467.462153312 m 2016 ms 116 ticks
+network 11 → 86 block 0 A* 604.300528615 m 1701 ms 97 ticks
+network 24 → 5 block 0 Dijkstra 540.843971908 m 2851 ms 166 ticks
+network 131 → 45 block 0 A* 386.976028187 m 950 ms 52 ticks
+network 5 → 43 block 0 Dijkstra 552.314974996 m 2300 ms 133 ticks
 network 260 native expressions accepted
-network 99 → 11 block 0 A* 351.542440107 m 917 ms 50 ticks
+network 99 → 11 block 0 A* 351.542440107 m 914 ms 50 ticks
 network 94 → 42 block 0 Dijkstra 321.256034146 m 2233 ms 129 ticks
-network 1 → 147 block 0 A* 590.410181232 m 1783 ms 101 ticks
-network 72 → 114 block 0 Dijkstra 582.635903946 m 2933 ms 170 ticks
-network 116 → 27 block 0 A* 278.223036495 m 616 ms 29 ticks
+network 1 → 147 block 0 A* 590.410181232 m 1767 ms 101 ticks
+network 72 → 114 block 0 Dijkstra 582.635903946 m 3007 ms 170 ticks
+network 116 → 27 block 0 A* 278.223036495 m 830 ms 29 ticks
 42 native distances, directed paths and highlighted geometry verified
-Campus all 31 median 1700 ms worst 3087 ms
-Campus Dijkstra 15 median 2785 ms worst 3087 ms
-Campus A* 16 median 1116.0 ms worst 1874 ms
+Campus all 31 median 1701 ms worst 3084 ms
+Campus Dijkstra 15 median 2733 ms worst 3084 ms
+Campus A* 16 median 1091.0 ms worst 1935 ms
