@@ -13,7 +13,9 @@ from runtime.compiler import cases, update, vec
 
 from .pack import chunk
 
-ROUNDS = 8
+# Hops per tick: inside the open cell, on the border network, walking back. The
+# step action re-runs all of them every tick, and a border hop costs most.
+ROUNDS, CROSS, HOPS = 16, 2, 8
 FAR = 10**9
 
 
@@ -164,9 +166,9 @@ def search(ex, m, spans, slots):
     # With a closed path, its cell is searched link by link alongside.
     ex("Db", "D_{b}=" + cases("h=2:" + cases("B_{c}=c_{u}:D[B_{l}]", "f"), "O"))
     ex("O0", "O_{0}=" + cases("h=2:" + cases("b>0:" + cases("D_{b}<O:D_{b}", "O"), "O"), "O"))
-    for i in range(1, ROUNDS + 1):
+    for i in range(1, CROSS + 1):
         ex(f"O{i}", f"O_{{{i}}}=" + cases(f"h=2:V(O_{{{i - 1}}})", "O"))
-    On = f"O_{{{ROUNDS}}}"
+    On = f"O_{{{CROSS}}}"
     ex("co", rf"c_{{o}}=\operatorname{{total}}(\left\{{{On}<O:1,0\right\}})")
     ex("Du", "D_{u}=" + cases("h=2:" + cases("b>0:U_{o}(c_{u})", "D"), "D"))
     ex("Dn", "D_{n}=" + cases(f"D_{{u}}<{M}:D_{{u}}", M))
@@ -191,14 +193,14 @@ def search(ex, m, spans, slots):
     ex("ga", "g_{a}(i)=G_{k}[P_{c}[i]...P_{c}[i]+S_{c}[i]]")
     ex("gb", "g_{b}(i)=G_{k}[P_{c}[i]+S_{c}[i]...P_{c}[i]]")
     ex("j0", "j_{0}=j")
-    for i in range(1, ROUNDS + 1):
+    for i in range(1, HOPS + 1):
         ex(f"q{i}", f"q_{{{i}}}=" + cases(f"h=4:p_{{f}}(j_{{{i - 1}}})", "0"))
         ex(f"j{i}", f"j_{{{i}}}=" + cases(f"q_{{{i}}}>0:T_{{c}}[q_{{{i}}}]", f"j_{{{i - 1}}}"))
-    hops = ",".join(f"q_{{{i}}}" for i in range(1, ROUNDS + 1))
+    hops = ",".join(f"q_{{{i}}}" for i in range(1, HOPS + 1))
     ex("ql", rf"q_{{l}}=[{hops}]")
     ex("qk", "q_{k}=h_{l}[q_{l}[q_{l}>0]]")
     ex("qc", r"q_{c}=q_{k}[E_{c}[q_{k}]>0]")
-    jn, qn = f"j_{{{ROUNDS}}}", f"q_{{{ROUNDS}}}"
+    jn, qn = f"j_{{{HOPS}}}", f"q_{{{HOPS}}}"
     # Border junction where the walk leaves this cell, and the link it takes.
     ex("mb", rf"m_{{b}}=\max(1,\operatorname{{total}}(\left\{{B_{{c}}=c_{{u}}:\left\{{B_{{l}}={jn}:[1...{m}],0\right\}},0\right\}}))")
     ex("mx", "m_{x}=" + cases("O[X_{1}[m_{b}]]+Z_{1}[m_{b}]=O[m_{b}]:1", "2"))
@@ -247,7 +249,7 @@ def search(ex, m, spans, slots):
         ),
     )
     ex("Ox", "O_{x}=" + cases(r"h=1:\left\{B_{c}=c_{s}:D[B_{l}],f\right\}", On))
-    rows = ",".join(f"g_{{f}}(q_{{{i}}})" for i in range(1, ROUNDS + 1))
+    rows = ",".join(f"g_{{f}}(q_{{{i}}})" for i in range(1, HOPS + 1))
     ex("Rx", "R_{x}=" + cases(rf"h=4:\operatorname{{join}}(R,{rows},\left\{{e_{{v}}=42:x_{{g}},[]\right\}})", "[]"))
     ex("Qx", "Q_{x}=" + cases(r"h=4:\operatorname{join}(Q,10^{6}c_{u}+100P_{c}[q_{c}]+S_{c}[q_{c}])", "[]"))
     ex("hn", "h_{n}=" + cases("e_{v}=11:2", "e_{v}=21:3", "e_{v}=31:7", "e_{v}=32:4",
