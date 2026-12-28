@@ -16,6 +16,14 @@
 
 To verify a rebuild, run `npm run build && npm test`. To check the recorded observations offline, run `python3 -m tests.verify_native`.
 
+## All of Toronto
+
+**Published.** [Toronto in Desmos](https://www.desmos.com/calculator/fdm2dwstgx), saved as its own graph on 28 December. The Waterloo and downtown graphs were not changed.
+
+- Checked signed out in Chrome at 1440 × 900: Run, Block path, Reroute, zoom, pan and five trips from 0.9 to 52 km. At 1280 × 800 only the opening view was checked on the public graph. [Reroute](docs/city-public-1440.png) · [Opening view](docs/city-public-1280.png).
+- All 52 calculator trips matched a separate solver exactly. [Details, times and limits](docs/city.md).
+- Desktop only. Phones, Safari and slower computers were not tested.
+
 ## Downtown Toronto
 
 **Published.** [Toronto in Desmos](https://www.desmos.com/calculator/me5b2q2y7f), saved as a separate graph. The Waterloo graph was not changed.

@@ -6,6 +6,14 @@
 
 ![The Desmos calculator showing the blue SLC to LIB route](docs/route.png)
 
+## All of Toronto
+
+**[Open the city map in Desmos](https://www.desmos.com/calculator/fdm2dwstgx) and click Run.** The whole city in one graph: 55,483 junctions, with the exact shortest walk found inside the calculator. The preset walks 17.6 km from Yorkdale to The Beaches in about eight seconds. Click anywhere on the map to move A and B.
+
+![A walk across Toronto after a path is closed](docs/city-public-1440.png)
+
+[How it works, what was checked and its limits](docs/city.md)
+
 ## Downtown Toronto
 
 **[Open the Toronto map in Desmos](https://www.desmos.com/calculator/me5b2q2y7f) and click Run.** It covers downtown from Spadina to Sherbourne with 4,733 junctions and 14,620 directed links, all searched inside the calculator. The preset walks from the CN Tower to St. Lawrence Market: **1,698 m** in about five seconds, or **1,704 m** after **Block path** and **Reroute**.

@@ -1,0 +1,38 @@
+{
+ "bytes": 3939200,
+ "limit": 3950000,
+ "expressions": 1393,
+ "preset": [
+  "Yorkdale",
+  "The Beaches"
+ ],
+ "slots": 17,
+ "pins": 29,
+ "stations": 106,
+ "names": 133,
+ "streets": 213,
+ "street_spots": 859,
+ "near": 260,
+ "folders": {
+  "top": 2753,
+  "inputs": 702,
+  "actions": 577,
+  "machine": 1214,
+  "network": 3417867,
+  "search": 16756,
+  "readouts": 1509,
+  "view": 1102,
+  "land": 134513,
+  "wide": 58721,
+  "close": 50884,
+  "names": 86809,
+  "anywhere": 2338,
+  "overlays": 3403,
+  "pins": 50189,
+  "ends": 5762,
+  "mask": 1295,
+  "trip": 75539,
+  "controls": 14514,
+  "chrome": 12332
+ }
+}
