@@ -6,6 +6,16 @@
 
 ![The Desmos calculator showing the blue SLC to LIB route](docs/route.png)
 
+## Downtown Toronto
+
+**[Open the Toronto map in Desmos](https://www.desmos.com/calculator/me5b2q2y7f) and click Run.** It covers downtown from Spadina to Sherbourne with 4,733 junctions and 14,620 directed links, all searched inside the calculator. The preset walks from the CN Tower to St. Lawrence Market: **1,698 m** in about five seconds, or **1,704 m** after **Block path** and **Reroute**.
+
+![The Toronto map after a reroute past a closed path](docs/toronto-public-reroute.png)
+
+Use the + and − buttons to zoom and the arrows to pan. ⌂ returns to the full map. Scrolling and dragging leave it in place. Rebuild with `python3 -m toronto.build`, which uses the bundled map data and writes [toronto/dist/graph-state.json](toronto/dist/graph-state.json). [What it would take to cover all of Toronto, Ontario and Canada](docs/expansion.md).
+
+The rest of this page describes the Waterloo map.
+
 ## Open and explore
 
 1. On this Mac, double-click [DesMaps.command](DesMaps.command) or run `npm start` in this folder. The dependencies are installed here. In a fresh checkout install Node.js 20+, run `npm ci` and use installed Chrome or run `npx playwright install chromium`. The calculator site needs internet access. The launcher uses a temporary profile.

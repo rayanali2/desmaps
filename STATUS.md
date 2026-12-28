@@ -15,3 +15,13 @@
 - Static demonstration, desktop only. No turn instructions or live access checks.
 
 To verify a rebuild, run `npm run build && npm test`. To check the recorded observations offline, run `python3 -m tests.verify_native`.
+
+## Downtown Toronto
+
+**Published.** [Toronto in Desmos](https://www.desmos.com/calculator/me5b2q2y7f), saved as a separate graph. The Waterloo graph was not changed.
+
+- Checked signed out in Chrome at 1440 × 900 on 28 December: Run gives 1,698 m, Block path and Reroute give 1,704 m, a pin click sets A, + zooms, and wheel and drag input leave the map in place. At 1280 × 800 only the opening view was checked. [Opening view](docs/toronto-public-1280.png) · [Reroute](docs/toronto-public-reroute.png).
+- The public graph has the same 871 rows as the build. Six starting lists differ only because Desmos saved them written out as numbers.
+- Before publishing, 26 of 26 random landmark trips matched a separate Dijkstra solver within 2%.
+- Step and Reset are small at 1280 × 800 with the side panel open. Hide the panel for a larger map.
+- Desktop only. Phones, Safari and slower laptops were not tested. Distances were not checked on the ground.
