@@ -1,6 +1,6 @@
 # Verification report · 28 December 2026
 
-The public graphing calculator accepted all 259 campus expressions and 202 expressions in each of three synthetic states. The [native results](native-results.json) contain the SHA-256 digest of each tested state, browser, original inputs, effective phase, ticks, explored count, elapsed milliseconds, ordered directed edges, highlighted physical paths and selected segment count. The [test log](test-log.txt) includes the separate offline checks. Reproduce with `npm run build` and `npm test`.
+The public graphing calculator accepted all 260 campus expressions and 203 expressions in each of three synthetic states. The [native results](native-results.json) contain the SHA-256 digest of each tested state, browser, original inputs, effective phase, ticks, explored count, elapsed milliseconds, ordered directed edges, highlighted physical paths and selected segment count. The [test log](test-log.txt) includes the separate offline checks. Reproduce with `npm run build` and `npm test`.
 
 ## Live calculator
 
@@ -10,17 +10,17 @@ The 31 campus runs cover 27 distinct ordered endpoint pairs. These times include
 
 | Campus sample | Runs | Median | Slowest |
 | --- | ---: | ---: | ---: |
-| All | 31 | 1.715 s | 3.100 s |
-| A* | 16 | 1.091 s | 2.687 s |
-| Dijkstra | 15 | 2.800 s | 3.100 s |
+| All | 31 | 1.700 s | 3.087 s |
+| A* | 16 | 1.116 s | 1.874 s |
+| Dijkstra | 15 | 2.785 s | 3.087 s |
 
-The samples differ by query and include a self-query and a disconnected case. Use the matching first and third rows below to compare the algorithms on the same trip. The repeat test and the demo recording ran in two other browsers during the first part of this run, so the early times, including the three SLC → LIB rows, are slower than an idle machine would give. Measurements are from an Apple Silicon Mac running headless Chrome 159.0.8154.113 at 1500 × 940, Node 26.13.1, Playwright 1.66.0 and Python 3.13.9. Timing on other hardware can differ.
+The samples differ by query and include a self-query and a disconnected case. Use the matching first and third rows below to compare the algorithms on the same trip. Measurements are from an Apple Silicon Mac running headless Chrome 159.0.8154.113 at 1500 × 940, Node 26.13.1, Playwright 1.66.0 and Python 3.13.9. Timing on other hardware can differ.
 
 | SLC → LIB | Distance | Expanded | Ticks | Elapsed |
 | --- | ---: | ---: | ---: | ---: |
-| A* | 478.9331564 m | 74 | 101 | 2.564 s |
-| A* with physical path 51 blocked | 528.634196047 m | 78 | 107 | 2.687 s |
-| Dijkstra | 478.9331564 m | 128 | 155 | 2.934 s |
+| A* | 478.9331564 m | 74 | 101 | 1.783 s |
+| A* with physical path 51 blocked | 528.634196047 m | 78 | 107 | 1.874 s |
+| Dijkstra | 478.9331564 m | 128 | 155 | 2.717 s |
 
 [Searching](search.png) · [Original](route.png) · [Closed](blocked.png) · [Rerouted](detour.png) · [Five-node baseline](fixture.png) · [Blocked fixture](fixture-blocked.png) · [Unreachable](unreachable.png)
 
@@ -34,7 +34,7 @@ The five-node graph returned 7 m on 1 → 2 → 3 → 4 → 5, then 9 m on 1 →
 
 On 12 December, two initial unsplit runs ended when headless Chrome 158 closed during the extended campus sequence. A separate repeat test on the same headless build completed 15 trips before its browser closed. The browser emitted display-link errors but the root cause is unconfirmed. The main suite uses fresh sessions for groups of up to seven additional campus queries. All comparisons passed with this arrangement.
 
-On 28 December a [headless Chrome 159 run](repeat-log.txt) of the current graph completed 20 consecutive trips in one tab. The [visible Chrome 158 run](desktop-repeat-log.txt) is from 12 December and tested the earlier layout. These runs used the standalone file picker and alternated the preset closure through native controls. They check the rounded distance, separate from the 42 full oracle comparisons. Reproduce the desktop check with `npm run repeat -- --headed` or use `DESMAPS_BROWSER=/path/to/chromium npm run repeat`. A browser executable override takes precedence over installed Playwright Chromium and system Chrome.
+On 28 December a [headless Chrome 159 run](repeat-log.txt) before the final shared-pin label adjustment completed 20 consecutive trips in one tab. The [visible Chrome 158 run](desktop-repeat-log.txt) is from 12 December and tested the earlier layout. These runs used the standalone file picker and alternated the preset closure through native controls. They check the rounded distance, separate from the 42 full oracle comparisons. Reproduce the desktop check with `npm run repeat -- --headed` or use `DESMAPS_BROWSER=/path/to/chromium npm run repeat`. A browser executable override takes precedence over installed Playwright Chromium and system Chrome.
 
 ## Offline checks
 

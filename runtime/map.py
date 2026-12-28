@@ -213,7 +213,9 @@ def draw(g, data, context, block):
         action = "F_{p}(" + key + ")"
         dot("ring" + key, f"({x},{y})", WHITE, 32, (), action, "Select " + letter)
         dot("pin" + key, f"({x},{y})", color, 26, (), action, "Select " + letter)
-        label("letter" + key, x, y, letter, WHITE, 0.95, (), action)
+        label("letter" + key, x, y, letter, WHITE, 0.95, ["(s-g)^2>0"], action)
+    # Both endpoints occupy one node. Draw one caption over the upper pin.
+    label("samepin", "X_{m}[s]", "Y_{m}[s]", "A/B", WHITE, 0.68, ["s=g"], "F_{p}(s)")
 
     g.folder("trip", "Trip   /   choose A and B")
     box("header", 500, 1152, 3000, 800, WHITE)

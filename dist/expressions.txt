@@ -246,16 +246,19 @@ https://www.openstreetmap.org/copyright
   click: F_{p}(s)
 [pins] (X_{m}[s],Y_{m}[s])
   click: F_{p}(s)
-[letters] (X_{m}[s],Y_{m}[s])
+[letters] (X_{m}[s],Y_{m}[s])\left\{(s-g)^2>0\right\}
   click: F_{p}(s)
   label: A
 [ringg] (X_{m}[g],Y_{m}[g])
   click: F_{p}(g)
 [ping] (X_{m}[g],Y_{m}[g])
   click: F_{p}(g)
-[letterg] (X_{m}[g],Y_{m}[g])
+[letterg] (X_{m}[g],Y_{m}[g])\left\{(s-g)^2>0\right\}
   click: F_{p}(g)
   label: B
+[samepin] (X_{m}[s],Y_{m}[s])\left\{s=g\right\}
+  click: F_{p}(s)
+  label: A/B
 
 ## Trip   /   choose A and B
 [header] \operatorname{polygon}((2000,1552),(-1000,1552),(-1000,752),(2000,752))

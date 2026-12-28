@@ -1119,7 +1119,7 @@
       {
         "type": "expression",
         "id": "letters",
-        "latex": "(X_{m}[s],Y_{m}[s])",
+        "latex": "(X_{m}[s],Y_{m}[s])\\left\\{(s-g)^2>0\\right\\}",
         "color": "#FFFFFF",
         "hidden": true,
         "showLabel": true,
@@ -1165,7 +1165,7 @@
       {
         "type": "expression",
         "id": "letterg",
-        "latex": "(X_{m}[g],Y_{m}[g])",
+        "latex": "(X_{m}[g],Y_{m}[g])\\left\\{(s-g)^2>0\\right\\}",
         "color": "#FFFFFF",
         "hidden": true,
         "showLabel": true,
@@ -1177,6 +1177,24 @@
           "enabled": true,
           "latex": "F_{p}(g)",
           "description": "B"
+        },
+        "folderId": "landmarks"
+      },
+      {
+        "type": "expression",
+        "id": "samepin",
+        "latex": "(X_{m}[s],Y_{m}[s])\\left\\{s=g\\right\\}",
+        "color": "#FFFFFF",
+        "hidden": true,
+        "showLabel": true,
+        "label": "A/B",
+        "labelSize": "0.68w_{u}",
+        "labelOrientation": "default",
+        "suppressTextOutline": true,
+        "clickableInfo": {
+          "enabled": true,
+          "latex": "F_{p}(s)",
+          "description": "A/B"
         },
         "folderId": "landmarks"
       },

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T06:31:55.091Z",
+  "timestamp": "2026-12-28T06:35:46.496Z",
   "browser": "159.0.8154.113",
   "platform": "darwin arm64",
   "viewport": {
@@ -8,23 +8,23 @@
   },
   "states": {
     "fixture": {
-      "sha256": "01207afe2d660b6d082ea8fda6251939a0f9ebc2607457f9388f56426c0af7b5",
-      "expressions": 202,
+      "sha256": "548dfbd0e6b43f011c246b452182085a94b72fccd6f3a7e293b9259c23f5d545",
+      "expressions": 203,
       "errors": []
     },
     "isolated": {
-      "sha256": "aa4f8416e45dffd3df227f14a8a441ae51d89f27d3381d9bdd945d2d33d57299",
-      "expressions": 202,
+      "sha256": "57f1cb992e0e08d7428ea3bf63dc855c4369c6aeea4ae8ab72af6d542e9fe182",
+      "expressions": 203,
       "errors": []
     },
     "directed": {
-      "sha256": "a03f1567c2f9ee1b6571bce4f3b9f61636d948bf7864d3241a9f36f2800b0c86",
-      "expressions": 202,
+      "sha256": "6426c1ccbb7a4c46505ae1d08d0728ab75d34abfd30207b9d7b019fbb49c3ea5",
+      "expressions": 203,
       "errors": []
     },
     "network": {
-      "sha256": "0dfa85baadf281a8f189caf646f589e7cee6f0474633984ce496608ba63db2be",
-      "expressions": 259,
+      "sha256": "75713b0a47b107411017bc0df547ac11afbb38d52fb97141ed49cf90f9ab9596",
+      "expressions": 260,
       "errors": []
     }
   },
@@ -50,7 +50,7 @@
       "phase": 3,
       "ticks": 9,
       "expanded": 4,
-      "ms": 328,
+      "ms": 233,
       "distance": 7,
       "minutes": 0.1,
       "edges": [
@@ -76,7 +76,7 @@
       "phase": 3,
       "ticks": 8,
       "expanded": 4,
-      "ms": 267,
+      "ms": 234,
       "distance": 9,
       "minutes": 0.1,
       "edges": [
@@ -116,7 +116,7 @@
       "phase": 3,
       "ticks": 9,
       "expanded": 4,
-      "ms": 331,
+      "ms": 249,
       "distance": 7,
       "minutes": 0.1,
       "edges": [
@@ -142,7 +142,7 @@
       "phase": 3,
       "ticks": 9,
       "expanded": 4,
-      "ms": 302,
+      "ms": 231,
       "distance": 7,
       "minutes": 0.1,
       "edges": [
@@ -168,7 +168,7 @@
       "phase": 4,
       "ticks": 5,
       "expanded": 4,
-      "ms": 185,
+      "ms": 159,
       "distance": null,
       "minutes": null,
       "edges": [],
@@ -184,7 +184,7 @@
       "phase": 4,
       "ticks": 2,
       "expanded": 1,
-      "ms": 132,
+      "ms": 117,
       "distance": null,
       "minutes": null,
       "edges": [],
@@ -200,7 +200,7 @@
       "phase": 3,
       "ticks": 8,
       "expanded": 4,
-      "ms": 287,
+      "ms": 211,
       "distance": 5,
       "minutes": 0.1,
       "edges": [
@@ -224,7 +224,7 @@
       "phase": 3,
       "ticks": 8,
       "expanded": 4,
-      "ms": 352,
+      "ms": 214,
       "distance": 5,
       "minutes": 0.1,
       "edges": [
@@ -248,7 +248,7 @@
       "phase": 3,
       "ticks": 8,
       "expanded": 4,
-      "ms": 266,
+      "ms": 217,
       "distance": 5,
       "minutes": 0.1,
       "edges": [
@@ -272,7 +272,7 @@
       "phase": 4,
       "ticks": 2,
       "expanded": 1,
-      "ms": 163,
+      "ms": 108,
       "distance": null,
       "minutes": null,
       "edges": [],
@@ -288,7 +288,7 @@
       "phase": 3,
       "ticks": 101,
       "expanded": 74,
-      "ms": 2564,
+      "ms": 1783,
       "distance": 478.9331564,
       "minutes": 6.1,
       "edges": [
@@ -358,7 +358,7 @@
       "phase": 3,
       "ticks": 107,
       "expanded": 78,
-      "ms": 2687,
+      "ms": 1874,
       "distance": 528.634196047,
       "minutes": 6.8,
       "edges": [
@@ -432,7 +432,7 @@
       "phase": 3,
       "ticks": 155,
       "expanded": 128,
-      "ms": 2934,
+      "ms": 2717,
       "distance": 478.9331564,
       "minutes": 6.1,
       "edges": [
@@ -502,7 +502,7 @@
       "phase": 3,
       "ticks": 172,
       "expanded": 146,
-      "ms": 3078,
+      "ms": 2955,
       "distance": 518.924108796,
       "minutes": 6.7,
       "edges": [
@@ -570,7 +570,7 @@
       "phase": 3,
       "ticks": 171,
       "expanded": 146,
-      "ms": 2962,
+      "ms": 2944,
       "distance": 541.184963934,
       "minutes": 6.9,
       "edges": [
@@ -636,7 +636,7 @@
       "phase": 4,
       "ticks": 2,
       "expanded": 1,
-      "ms": 131,
+      "ms": 116,
       "distance": null,
       "minutes": null,
       "edges": [],
@@ -652,7 +652,7 @@
       "phase": 3,
       "ticks": 0,
       "expanded": 0,
-      "ms": 50,
+      "ms": 47,
       "distance": 0,
       "minutes": 0,
       "edges": [],
@@ -668,7 +668,7 @@
       "phase": 3,
       "ticks": 96,
       "expanded": 80,
-      "ms": 1699,
+      "ms": 1684,
       "distance": 296.144207437,
       "minutes": 3.8,
       "edges": [
@@ -716,7 +716,7 @@
       "phase": 3,
       "ticks": 90,
       "expanded": 63,
-      "ms": 1600,
+      "ms": 1593,
       "distance": 478.9331564,
       "minutes": 6.1,
       "edges": [
@@ -786,7 +786,7 @@
       "phase": 3,
       "ticks": 180,
       "expanded": 146,
-      "ms": 3100,
+      "ms": 3087,
       "distance": 698.059802355,
       "minutes": 8.9,
       "edges": [
@@ -930,7 +930,7 @@
       "phase": 3,
       "ticks": 159,
       "expanded": 137,
-      "ms": 2733,
+      "ms": 2785,
       "distance": 513.98036099,
       "minutes": 6.6,
       "edges": [
@@ -990,7 +990,7 @@
       "phase": 3,
       "ticks": 58,
       "expanded": 36,
-      "ms": 1049,
+      "ms": 1065,
       "distance": 425.164835056,
       "minutes": 5.5,
       "edges": [
@@ -1050,7 +1050,7 @@
       "phase": 3,
       "ticks": 174,
       "expanded": 146,
-      "ms": 2983,
+      "ms": 3083,
       "distance": 609.270703485,
       "minutes": 7.8,
       "edges": [
@@ -1122,7 +1122,7 @@
       "phase": 3,
       "ticks": 63,
       "expanded": 41,
-      "ms": 1133,
+      "ms": 1167,
       "distance": 415.093740257,
       "minutes": 5.3,
       "edges": [
@@ -1182,7 +1182,7 @@
       "phase": 3,
       "ticks": 162,
       "expanded": 139,
-      "ms": 2800,
+      "ms": 2799,
       "distance": 527.810383718,
       "minutes": 6.8,
       "edges": [
@@ -1244,7 +1244,7 @@
       "phase": 3,
       "ticks": 86,
       "expanded": 59,
-      "ms": 1517,
+      "ms": 1515,
       "distance": 458.555701256,
       "minutes": 5.9,
       "edges": [
@@ -1400,7 +1400,7 @@
       "phase": 3,
       "ticks": 91,
       "expanded": 79,
-      "ms": 1696,
+      "ms": 1614,
       "distance": 293.21977173,
       "minutes": 3.8,
       "edges": [
@@ -1440,7 +1440,7 @@
       "phase": 3,
       "ticks": 45,
       "expanded": 27,
-      "ms": 833,
+      "ms": 835,
       "distance": 335.339071828,
       "minutes": 4.3,
       "edges": [
@@ -1492,7 +1492,7 @@
       "phase": 3,
       "ticks": 116,
       "expanded": 98,
-      "ms": 2136,
+      "ms": 2034,
       "distance": 467.462153312,
       "minutes": 6,
       "edges": [
@@ -1544,7 +1544,7 @@
       "phase": 3,
       "ticks": 97,
       "expanded": 67,
-      "ms": 1715,
+      "ms": 1700,
       "distance": 604.300528615,
       "minutes": 7.7,
       "edges": [
@@ -1620,7 +1620,7 @@
       "phase": 3,
       "ticks": 166,
       "expanded": 144,
-      "ms": 2884,
+      "ms": 2849,
       "distance": 540.843971908,
       "minutes": 6.9,
       "edges": [
@@ -1680,7 +1680,7 @@
       "phase": 3,
       "ticks": 52,
       "expanded": 34,
-      "ms": 950,
+      "ms": 969,
       "distance": 386.976028187,
       "minutes": 5,
       "edges": [
@@ -1732,7 +1732,7 @@
       "phase": 3,
       "ticks": 133,
       "expanded": 102,
-      "ms": 2484,
+      "ms": 2301,
       "distance": 552.314974996,
       "minutes": 7.1,
       "edges": [
@@ -1810,7 +1810,7 @@
       "phase": 3,
       "ticks": 50,
       "expanded": 33,
-      "ms": 948,
+      "ms": 917,
       "distance": 351.542440107,
       "minutes": 4.5,
       "edges": [
@@ -1860,7 +1860,7 @@
       "phase": 3,
       "ticks": 129,
       "expanded": 114,
-      "ms": 2250,
+      "ms": 2233,
       "distance": 321.256034146,
       "minutes": 4.1,
       "edges": [
@@ -1982,7 +1982,7 @@
       "phase": 3,
       "ticks": 170,
       "expanded": 143,
-      "ms": 2918,
+      "ms": 2933,
       "distance": 582.635903946,
       "minutes": 7.5,
       "edges": [
@@ -2052,7 +2052,7 @@
       "phase": 3,
       "ticks": 29,
       "expanded": 15,
-      "ms": 566,
+      "ms": 616,
       "distance": 278.223036495,
       "minutes": 3.6,
       "edges": [

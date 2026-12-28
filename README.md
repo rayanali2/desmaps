@@ -39,7 +39,7 @@ The build uses the bundled cache and creates the graph states, expression manife
 | [Reference tests](tests/test_reference.py) | 8 tests passed, including 550 synthetic and 48 campus comparisons against Bellman–Ford |
 | [Geometry reduction](scripts/network_check.py) | All 132 ordered distinct entrance pairs preserved within 2.73 × 10⁻⁹ m |
 | [Native probe](docs/native-probe.md) | Round-trip, index, list replacement, simultaneous actions, clickable point and conditional ticker passed |
-| [Native browser suite](docs/test-log.txt) | 259 campus expressions accepted. 42 route checks passed across four graphs, including 31 campus queries |
+| [Native browser suite](docs/test-log.txt) | 260 campus expressions accepted. 42 route checks passed across four graphs, including 31 campus queries |
 | [Layout check](tests/layout.mjs) | Drawn control shapes stay on the paper and clear of the calculator buttons at both sizes |
 
 [Performance and limitations](docs/performance.md) separate browser timings from reference tests. [Demo script](docs/demo.md) includes fixture commands and key clicks. [Status](STATUS.md) records browser compatibility observations.
