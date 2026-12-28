@@ -1,0 +1,209 @@
+"""Turn the extracted city into numbered cells and packed whole numbers.
+
+Every list a calculator graph holds is limited to 10,000 numbers, so cells are
+kept whole inside chunks below that size and small tables say where each starts.
+
+node      first link slot * 10^10 + x * 10^5 + y          (metres from the corner)
+half link neighbour + 10^3 (length + 10^5 (first point + 10^4 (segments + 10^2 flags)))
+          flags: 1 stored in walking order, 2 closing it leaves a way around
+shape     x * 10^5 + y, or 0 between separate lines
+arc       border index + 10^4 length                      (shortcuts, both ways)
+"""
+
+import gzip
+import json
+import math
+from collections import defaultdict
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parent / "data"
+LIMIT = 9990
+SHAPE_TOLERANCE = 4.0  # metres
+
+
+def simplify(points, tol):
+    keep, stack = {0, len(points) - 1}, [(0, len(points) - 1)]
+    while stack:
+        i, j = stack.pop()
+        (ax, ay), (bx, by) = points[i], points[j]
+        dx, dy = bx - ax, by - ay
+        span, worst, at = dx * dx + dy * dy, tol * tol, None
+        for k in range(i + 1, j):
+            px, py = points[k][0] - ax, points[k][1] - ay
+            t = min(1.0, max(0.0, (px * dx + py * dy) / span)) if span else 0.0
+            d = (px - t * dx) ** 2 + (py - t * dy) ** 2
+            if d > worst:
+                worst, at = d, k
+        if at is not None:
+            keep.add(at)
+            stack += [(i, at), (at, j)]
+    return [points[i] for i in sorted(keep)]
+
+
+def trails(rows):
+    """Join links that share a junction into long strokes, straight on first.
+
+    rows: {link: (a, b, points)}. Yields lists of (link, forward).
+    """
+    at = defaultdict(set)
+    for i, (a, b, _) in rows.items():
+        at[a].add(i)
+        at[b].add(i)
+    left = set(rows)
+
+    def heading(i, start):
+        a, _, p = rows[i]
+        p = p if a == start else p[::-1]
+        return math.atan2(p[1][1] - p[0][1], p[1][0] - p[0][0])
+
+    def grow(v, back):
+        out = []
+        while at[v]:
+            i = min(at[v], key=lambda i: (abs(math.remainder(heading(i, v) - back, math.tau)), i))
+            a, b, p = rows[i]
+            at[a].discard(i)
+            at[b].discard(i)
+            left.discard(i)
+            forward = a == v
+            out.append((i, forward))
+            q = p if forward else p[::-1]
+            back = math.atan2(q[-1][1] - q[-2][1], q[-1][0] - q[-2][0])
+            v = b if forward else a
+        return out
+
+    for v in sorted(at, key=lambda v: (len(at[v]) % 2 == 0, v)):
+        while at[v]:
+            yield grow(v, 0.0)
+
+
+def load():
+    with gzip.open(DATA / "network.json.gz", "rt") as f:
+        net = json.load(f)
+    with gzip.open(DATA / "cells.json.gz", "rt") as f:
+        cells = json.load(f)
+    return net, cells
+
+
+def group(c):
+    return 0 if c == 1 else 1 if c < 4 else 2
+
+
+def compile_city(net, cells):
+    raw, links, part = net["nodes"], net["links"], cells["part"]
+    x0 = math.floor(min(p[0] for p in net["city"])) - 100
+    y0 = math.floor(min(p[1] for p in net["city"])) - 100
+    P = lambda p: (round(p[0] - x0), round(p[1] - y0))
+    code = lambda p: p[0] * 10**5 + p[1]
+
+    count = max(part) + 1
+    middle = [[0, 0, 0] for _ in range(count)]
+    for v, c in enumerate(part):
+        for i, q in enumerate((raw[v][0], raw[v][1], 1)):
+            middle[c][i] += q
+    # Neighbouring cells get neighbouring numbers: west to east in rows.
+    order = sorted(range(count), key=lambda c: (-round(middle[c][1] / middle[c][2] / 5000), middle[c][0] / middle[c][2]))
+    rank = {c: i for i, c in enumerate(order)}
+    members = [[] for _ in range(count)]
+    for v, c in enumerate(part):
+        members[rank[c]].append(v)
+    local, new, first = {}, {}, []
+    total = 0
+    for c, vs in enumerate(members):
+        first.append(total)
+        for k, v in enumerate(vs, 1):
+            local[v], new[v] = k, total + k
+        total += len(vs)
+    cell = [rank[part[v]] for v in range(len(raw))]
+    bridge = set(cells["bridges"])
+    weight = cells["weight"]
+    shape = {}
+    for i, l in enumerate(links):
+        line = [P(p) for p in simplify(l[2], SHAPE_TOLERANCE)]
+        line = [line[0]] + [q for p, q in zip(line, line[1:]) if p != q]
+        shape[i] = line if len(line) > 1 else line * 2
+
+    inside = [dict() for _ in range(count)]
+    crossing = []
+    for i, (a, b, *_) in enumerate(links):
+        if cell[a] == cell[b]:
+            inside[cell[a]][i] = (a, b, shape[i])
+        else:
+            crossing.append(i)
+
+    streams, marks, place = [], [], {}
+    for c in range(count):
+        stream, mark = [], []
+        for g in range(3):
+            mark.append(len(stream) + 1)
+            rows = {i: r for i, r in inside[c].items() if group(links[i][3]) == g}
+            for trail in trails(rows):
+                for n, (i, forward) in enumerate(trail):
+                    p = rows[i][2] if forward else rows[i][2][::-1]
+                    if n:
+                        p = p[1:]
+                    else:
+                        stream.append(0)
+                    here = len(stream) + (0 if n else 1)
+                    stream += map(code, p)
+                    place[i] = (here, len(rows[i][2]) - 1, forward)
+        streams.append(stream[1:] and stream)
+        marks.append(mark + [len(stream) + 1])
+
+    nodes, halves = [], []
+    for c, vs in enumerate(members):
+        row = defaultdict(list)
+        for i, (a, b, _) in inside[c].items():
+            pos, seg, forward = place[i]
+            way = 0 if i in bridge else 2
+            for u, v, along in ((a, b, forward), (b, a, not forward)):
+                assert seg < 100 and pos < 10**4 and weight[i] < 10**5
+                row[u].append(local[v] + 10**3 * (weight[i] + 10**5 * (pos + 10**4 * (seg + 100 * (way + along)))))
+        out, slots = [], []
+        for v in vs:
+            slots.append((len(out) + 1) * 10**10 + code(P(raw[v])))
+            out += row[v]
+        assert len(vs) < 1000 and len(out) < LIMIT
+        nodes.append(slots)
+        halves.append(out)
+
+    # Border network, numbered in cell order.
+    border = sorted(cells["border"], key=lambda v: new[v])
+    rank_b = {v: i for i, v in enumerate(border, 1)}
+    arcs = [[] for _ in border]
+    for a, b, d in cells["short"]:
+        arcs[rank_b[a] - 1].append(rank_b[b] + 10**4 * d)
+        arcs[rank_b[b] - 1].append(rank_b[a] + 10**4 * d)
+    cross_stream, cross = [], [[] for _ in border]
+    for i in crossing:
+        a, b, *_ = links[i]
+        pos = len(cross_stream) + 1
+        cross_stream += [*map(code, shape[i]), 0]
+        seg = len(shape[i]) - 1
+        cross[rank_b[a] - 1].append((rank_b[b], weight[i], pos, seg, 1))
+        cross[rank_b[b] - 1].append((rank_b[a], weight[i], pos, seg, 0))
+    return dict(
+        origin=(x0, y0), nodes=nodes, halves=halves, streams=streams, marks=marks, first=first,
+        border=[(cell[v] + 1, local[v]) for v in border], arcs=arcs, cross=cross,
+        cross_stream=cross_stream, new=new, cell=cell, local=local, P=P,
+        total=total, weight=weight,
+    )
+
+
+def chunk(rows):
+    """Pack whole rows into lists below the limit. Returns lists and (list, start, end) per row."""
+    out, where = [[]], []
+    for row in rows:
+        if len(out[-1]) + len(row) > LIMIT:
+            out.append([])
+        where.append((len(out), len(out[-1]) + 1, len(out[-1]) + len(row)))
+        out[-1] += row
+    return out, where
+
+
+if __name__ == "__main__":
+    city = compile_city(*load())
+    for key in ("nodes", "halves", "streams", "arcs"):
+        lists, _ = chunk(city[key])
+        print(key, "rows", len(city[key]), "longest", max(map(len, city[key])), "lists", len(lists),
+              "numbers", sum(map(len, lists)), "bytes", sum(len(str(v)) + 1 for l in lists for v in l))
+    print("cross", len(city["cross_stream"]), "total", city["total"])
