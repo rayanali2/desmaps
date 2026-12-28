@@ -465,7 +465,7 @@ def compile_tile(data, box, preset=PRESET):
     g.note("help", "1   Click a pin for A, then a pin for B.\n"
                    "2   Press Run.\n"
                    "3   Press Block path, then Reroute.\n"
-                   "Pan and zoom the map freely; − / ＋ change detail.")
+                   "Use − / ＋ to zoom and the arrows to pan the map.")
     g.note("legend", "The same controls as actions: run or pause, step, reset.")
     ex("play", "G", "#1559F7")
     ex("single", "S", "#446079")
@@ -507,7 +507,9 @@ def compile_tile(data, box, preset=PRESET):
         ("s", start, 1, n),
         ("g", goal, 1, n),
         ("b", 0, 0, np_),
-        ("z", 1, "0.32", 8),
+        ("z", 1, "1", "3"),
+        ("c_{x}", 0, -hx, hx),
+        ("c_{y}", 0, -hy, hy),
     ]:
         ex(
             key,
@@ -609,8 +611,6 @@ def compile_tile(data, box, preset=PRESET):
     data["street_labels"] = street_labels(paths, data["geo"], data["landmarks"])
     drawing.draw(g, data, layout)
     state = g.state()
-    state["graph"]["userLockedViewport"] = False
-    state["graph"]["squareAxes"] = True
     return state, layout
 
 
