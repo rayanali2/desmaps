@@ -1182,7 +1182,7 @@ Demonstration — not walking guidance.
 [scaleunits] (-1070.0,-710.0)
   label: 100 m
 [credit] (-1230.0,-668.0)
-  label: © OpenStreetMap contributors  ·  demonstration — not walking guidance
+  label: © OpenStreetMap contributors
 [northarrow] \operatorname{polygon}((1220,500),(1194,448),(1220,462),(1246,448))
 [north] (1220.0,430)
   label: N

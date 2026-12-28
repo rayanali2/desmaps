@@ -468,7 +468,7 @@ def draw(g, data, layout):
        lineOpacity="1")
     label("scaleunits", -FW + 230, -TH + 40, "100 m", SUB, 0.7)
     label("credit", -FW + 70, -TH + 82,
-          "© OpenStreetMap contributors  ·  demonstration — not walking guidance",
+          "© OpenStreetMap contributors",
           SUB, 0.68, side="right")
     polygon(
         "northarrow",
